@@ -615,14 +615,20 @@
                         email: currentUser.email,
                         coins: Math.floor(coins),
                         level: currentLevel,
-                        run_score: Math.floor(runScore)
+                        run_score: Math.floor(runScore),
+                        unlocked_vehicles: unlockedVehicles
                     })
                 });
                 if (res.ok) {
                     const updated = await res.json();
                     currentUser = updated;
+                    if (Array.isArray(updated.unlocked_vehicles)) {
+                        unlockedVehicles = Array.from(new Set(['dozer', ...updated.unlocked_vehicles.filter(v => VALID_VEHICLES.includes(v))]));
+                        try { localStorage.setItem(UNLOCKED_VEHICLES_KEY, JSON.stringify(unlockedVehicles)); } catch (e) {}
+                    }
                     localStorage.setItem(USER_SESSION_KEY, JSON.stringify(currentUser));
                     updateUserUI();
+                    updateVehicleSelectorUI();
                 }
             } catch (e) {
                 // Keep local progress if API is offline
@@ -1155,6 +1161,7 @@
                     coinCountEl.textContent = formatNum(coins);
                     selectedVehicle = veh;
                     try { localStorage.setItem(VEHICLE_KEY, selectedVehicle); } catch (e) {}
+                    apiSyncProgress(0);
                     playSound('gateGood');
                     updateStoreUI();
                     return;
@@ -1189,6 +1196,10 @@
                 currentUser = user;
                 coins = user.coins;
                 currentLevel = user.level;
+                if (Array.isArray(user.unlocked_vehicles)) {
+                    unlockedVehicles = Array.from(new Set(['dozer', ...user.unlocked_vehicles.filter(v => VALID_VEHICLES.includes(v))]));
+                    try { localStorage.setItem(UNLOCKED_VEHICLES_KEY, JSON.stringify(unlockedVehicles)); } catch (e) {}
+                }
                 StorageService.saveTotalCoins(coins);
                 localStorage.setItem(LEVEL_KEY, currentLevel.toString());
                 localStorage.setItem(USER_SESSION_KEY, JSON.stringify(currentUser));
