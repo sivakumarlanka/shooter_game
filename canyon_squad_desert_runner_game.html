@@ -119,11 +119,11 @@
     </div>
 
     <!-- Start Screen Overlay -->
-    <div id="startScreen" class="absolute inset-0 flex flex-col items-center justify-center bg-slate-950/35 backdrop-blur-[2px] p-4 z-20">
-        <div class="flex flex-col items-center text-center max-w-md w-full bg-gradient-to-b from-amber-100 to-orange-200 border-4 border-amber-900 rounded-3xl p-5 sm:p-6 shadow-2xl">
-            <div class="w-full flex items-center justify-between mb-2">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-600 text-white text-[11px] font-bold uppercase tracking-wider border border-orange-900">
-                    Dozer Fleet
+    <div id="startScreen" class="absolute inset-0 flex items-center justify-center bg-slate-950/35 backdrop-blur-[2px] p-3 sm:p-4 z-20 overflow-hidden">
+        <div class="flex flex-col items-center text-center max-w-md w-full max-h-[92vh] overflow-y-auto bg-gradient-to-b from-amber-100 to-orange-200 border-4 border-amber-900 rounded-3xl p-4 sm:p-5 shadow-2xl" style="touch-action: pan-y;">
+            <div class="w-full flex items-center justify-between mb-1.5 shrink-0">
+                <div id="levelBadge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-600 text-white text-[11px] font-bold uppercase tracking-wider border border-orange-900">
+                    Level 1 • Desert Canyon
                 </div>
                 <div class="flex items-center bg-gradient-to-b from-sky-400 to-blue-600 border-2 border-blue-900 rounded-full pl-3 pr-1 py-0.5 hud-shadow">
                     <span id="storeCoinCount" class="text-white font-bold text-sm mr-1.5 tracking-wide text-outline">0</span>
@@ -131,10 +131,52 @@
                 </div>
             </div>
 
-            <h1 class="text-3xl sm:text-4xl font-bold text-white text-outline tracking-wide mb-1">CANYON DOZERS</h1>
-            <p class="text-amber-950 font-semibold text-xs sm:text-sm mb-3">
+            <h1 class="text-2xl sm:text-3xl font-bold text-white text-outline tracking-wide mb-0.5 shrink-0">CANYON DOZERS</h1>
+            <p class="text-amber-950 font-semibold text-[11px] sm:text-xs mb-2 shrink-0">
                 Upgrade your fleet before rolling into the canyon!
             </p>
+
+            <!-- Player Login / Profile Panel (FastAPI Connected) -->
+            <div class="w-full bg-white/80 border-2 border-amber-900/30 rounded-2xl p-2.5 mb-3 text-left">
+                <div id="loginForm" class="space-y-1.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-amber-950">Player Login</span>
+                        <span id="apiStatusBadge" class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-slate-200 text-slate-600">API</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                        <input id="loginUsername" type="text" placeholder="Username *" class="w-full px-2.5 py-1.5 rounded-lg border border-amber-800/30 text-xs font-semibold text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-sky-400" />
+                        <input id="loginEmail" type="email" placeholder="Email *" class="w-full px-2.5 py-1.5 rounded-lg border border-amber-800/30 text-xs font-semibold text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-sky-400" />
+                    </div>
+                    <div class="flex items-center justify-between gap-2">
+                        <span id="loginError" class="text-[10px] font-bold text-red-600 truncate"></span>
+                        <button id="loginBtn" type="button" class="btn-bounce px-3 py-1 rounded-lg bg-gradient-to-b from-sky-400 to-blue-600 border border-blue-900 text-white text-[11px] font-bold shrink-0">
+                            LOGIN
+                        </button>
+                    </div>
+                </div>
+                <div id="playerProfileBar" class="hidden flex items-center justify-between">
+                    <div>
+                        <div class="text-xs font-bold text-slate-900">
+                            <span id="profileUsername">Player</span>
+                            <span class="ml-1.5 px-1.5 py-0.5 rounded bg-amber-200 text-amber-900 text-[9px] font-extrabold">BEST: <span id="profileHighScore">0</span></span>
+                        </div>
+                        <div id="profileEmail" class="text-[10px] font-semibold text-slate-500"></div>
+                    </div>
+                    <button id="logoutBtn" type="button" class="text-[10px] font-bold text-red-600 hover:underline px-2 py-1">
+                        Switch
+                    </button>
+                </div>
+                <!-- High Scores Section -->
+                <div class="mt-2 pt-2 border-t border-amber-900/15">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-amber-900">High Scores</span>
+                        <button id="refreshScoresBtn" type="button" class="text-[9px] font-bold text-sky-700 hover:underline">Refresh</button>
+                    </div>
+                    <div id="highScoresList" class="text-[10px] font-semibold text-slate-700 space-y-0.5 max-h-20 overflow-y-auto">
+                        <div class="text-slate-400 italic">Log in or refresh to load leaderboard...</div>
+                    </div>
+                </div>
+            </div>
 
             <!-- Upgrade Store Panel -->
             <div class="w-full bg-amber-950/15 border-2 border-amber-900/30 rounded-2xl p-2.5 mb-3 space-y-2">
@@ -168,7 +210,7 @@
             </div>
 
             <!-- Vehicle Selector -->
-            <div class="w-full mb-4">
+            <div class="w-full mb-3 shrink-0">
                 <div class="text-[11px] font-bold uppercase tracking-wider text-amber-950 mb-1.5">Select Vehicle</div>
                 <div id="vehicleSelector" class="grid grid-cols-4 sm:grid-cols-7 gap-1.5">
                     <button type="button" data-vehicle="dozer" class="vehicle-btn btn-bounce flex flex-col items-center py-2 px-1 rounded-xl border-2 border-blue-900 bg-sky-400 text-white shadow">
@@ -216,10 +258,10 @@
                 </div>
             </div>
 
-            <button id="startBtn" class="btn-bounce w-full py-3.5 sm:py-4 rounded-2xl bg-gradient-to-b from-sky-400 to-blue-600 hover:from-sky-300 hover:to-blue-500 border-4 border-blue-950 text-white text-2xl font-bold tracking-wider hud-shadow transition">
+            <button id="startBtn" class="btn-bounce w-full py-3 rounded-2xl bg-gradient-to-b from-sky-400 to-blue-600 hover:from-sky-300 hover:to-blue-500 border-4 border-blue-950 text-white text-xl font-bold tracking-wider hud-shadow transition shrink-0">
                 PLAY
             </button>
-            <p class="text-amber-900/80 text-xs font-semibold mt-3">
+            <p class="text-amber-900/80 text-[11px] font-semibold mt-2 shrink-0">
                 Drag, move mouse, or use ← / → (A / D) keys to steer
             </p>
         </div>
@@ -405,8 +447,17 @@
         const ROAD_HALF_WIDTH = 340; // Logical half-width of road
 
         // Storage Layer (Swap these methods with fetch() API calls later)
+        const API_BASE_URL = 'https://canyon-squad-backend.fastapicloud.dev/api';
+        const USER_SESSION_KEY = 'canyon_dozers_user';
+        let currentUser = null;
+        try {
+            const rawUser = localStorage.getItem(USER_SESSION_KEY);
+            if (rawUser) currentUser = JSON.parse(rawUser);
+        } catch (e) {}
+
         const STORAGE_KEY = 'canyon_dozers_total_coins';
         const UPGRADES_KEY = 'canyon_dozers_upgrades';
+        const LEVEL_KEY = 'canyon_dozers_level';
         const VEHICLE_KEY = 'canyon_dozers_vehicle';
         const UNLOCKED_VEHICLES_KEY = 'canyon_dozers_unlocked_vehicles';
         const DEFAULT_UPGRADES = { dozers: 1, dmg: 1, rate: 1 };
@@ -429,6 +480,48 @@
             roller:    { dmg: 2.2,  rate: 1.25 },
             mixer:     { dmg: 2.5,  rate: 1.3 }
         };
+        const TERRAINS = [
+            {
+                name: 'Desert Canyon',
+                skyTop: '#1fa2ff', skyBot: '#5bc8ff',
+                groundTop: '#fcd34d', groundMid: '#fbbf24', groundBot: '#f59e0b',
+                wall: ['#e65a28', '#d94e1f', '#f06b36'], wallTop: ['#f47b40', '#ea642c'],
+                roadTop: '#52525b', roadBot: '#3f3f46', centerLine: '#facc15', edgeLine: 'rgba(255,255,255,0.9)'
+            },
+            {
+                name: 'Arctic Glacier',
+                skyTop: '#0284c7', skyBot: '#bae6fd',
+                groundTop: '#f0f9ff', groundMid: '#e0f2fe', groundBot: '#bae6fd',
+                wall: ['#38bdf8', '#0ea5e9', '#7dd3fc'], wallTop: ['#e0f2fe', '#bae6fd'],
+                roadTop: '#334155', roadBot: '#1e293b', centerLine: '#e0f2fe', edgeLine: 'rgba(56,189,248,0.85)'
+            },
+            {
+                name: 'Volcanic Wasteland',
+                skyTop: '#450a0a', skyBot: '#991b1b',
+                groundTop: '#44403c', groundMid: '#292524', groundBot: '#1c1917',
+                wall: ['#7c2d12', '#57534e', '#9a3412'], wallTop: ['#ea580c', '#c2410c'],
+                roadTop: '#27272a', roadBot: '#09090b', centerLine: '#f97316', edgeLine: 'rgba(251,146,60,0.85)'
+            },
+            {
+                name: 'Forest Highway',
+                skyTop: '#0369a1', skyBot: '#7dd3fc',
+                groundTop: '#4ade80', groundMid: '#22c55e', groundBot: '#16a34a',
+                wall: ['#166534', '#14532d', '#15803d'], wallTop: ['#22c55e', '#16a34a'],
+                roadTop: '#475569', roadBot: '#334155', centerLine: '#fde047', edgeLine: 'rgba(255,255,255,0.85)'
+            }
+        ];
+        let currentLevel = 1;
+        try {
+            const savedLvl = parseInt(localStorage.getItem(LEVEL_KEY), 10);
+            if (!isNaN(savedLvl) && savedLvl >= 1) currentLevel = savedLvl;
+        } catch (e) {}
+        function getCurrentTerrain() {
+            return TERRAINS[(currentLevel - 1) % TERRAINS.length];
+        }
+        function updateLevelBadge() {
+            const badge = document.getElementById('levelBadge');
+            if (badge) badge.textContent = `Level ${currentLevel} • ${getCurrentTerrain().name}`;
+        }
         let unlockedVehicles = ['dozer'];
         try {
             const savedUnlocked = JSON.parse(localStorage.getItem(UNLOCKED_VEHICLES_KEY) || '[]');
@@ -482,6 +575,92 @@
         };
 
         let upgrades = StorageService.loadUpgrades();
+
+        // FastAPI Sync Helpers
+        async function apiLogin(email, username) {
+            const res = await fetch(`${API_BASE_URL}/login`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, username })
+            });
+            if (!res.ok) {
+                const err = await res.json().catch(() => ({}));
+                throw new Error(err.detail || 'Invalid email or username.');
+            }
+            return res.json();
+        }
+
+        async function apiSyncProgress(runScore = 0) {
+            if (!currentUser || !currentUser.email) return;
+            try {
+                const res = await fetch(`${API_BASE_URL}/progress`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        email: currentUser.email,
+                        coins: Math.floor(coins),
+                        level: currentLevel,
+                        run_score: Math.floor(runScore)
+                    })
+                });
+                if (res.ok) {
+                    const updated = await res.json();
+                    currentUser = updated;
+                    localStorage.setItem(USER_SESSION_KEY, JSON.stringify(currentUser));
+                    updateUserUI();
+                }
+            } catch (e) {
+                // Keep local progress if API is offline
+            }
+        }
+
+        async function loadHighScores() {
+            const listEl = document.getElementById('highScoresList');
+            if (!listEl) return;
+            try {
+                const res = await fetch(`${API_BASE_URL}/highscores?limit=5`);
+                if (!res.ok) throw new Error('Failed');
+                const scores = await res.json();
+                if (!scores.length) {
+                    listEl.innerHTML = '<div class="text-slate-400 italic">No scores yet. Be the first!</div>';
+                    return;
+                }
+                listEl.innerHTML = scores.map(s =>
+                    `<div class="flex items-center justify-between px-1.5 py-0.5 rounded ${currentUser && currentUser.username === s.username ? 'bg-amber-100 font-bold' : ''}">
+                        <span>#${s.rank} ${s.username} <span class="text-slate-400">(Lv.${s.level})</span></span>
+                        <span class="text-amber-700 font-extrabold">${formatNum(s.high_score)}</span>
+                    </div>`
+                ).join('');
+                const badge = document.getElementById('apiStatusBadge');
+                if (badge) {
+                    badge.textContent = 'ONLINE';
+                    badge.className = 'text-[9px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700';
+                }
+            } catch (e) {
+                listEl.innerHTML = '<div class="text-slate-400 italic">Start FastAPI server to view leaderboard</div>';
+                const badge = document.getElementById('apiStatusBadge');
+                if (badge) {
+                    badge.textContent = 'OFFLINE';
+                    badge.className = 'text-[9px] font-bold px-1.5 py-0.5 rounded bg-rose-100 text-rose-700';
+                }
+            }
+        }
+
+        function updateUserUI() {
+            const formEl = document.getElementById('loginForm');
+            const barEl = document.getElementById('playerProfileBar');
+            if (!formEl || !barEl) return;
+            if (currentUser && currentUser.email) {
+                formEl.classList.add('hidden');
+                barEl.classList.remove('hidden');
+                document.getElementById('profileUsername').textContent = currentUser.username;
+                document.getElementById('profileEmail').textContent = currentUser.email;
+                document.getElementById('profileHighScore').textContent = formatNum(currentUser.high_score || 0);
+            } else {
+                formEl.classList.remove('hidden');
+                barEl.classList.add('hidden');
+            }
+        }
 
         function getUpgradeCost(type, level) {
             if (type === 'dozers') return Math.floor(100 * Math.pow(1.65, level - 1));
@@ -633,6 +812,7 @@
             dozerVisuals = [];
             syncDozerFormation(false);
             updateStoreUI();
+            updateLevelBadge();
             for (let z = 100; z < LEVEL_DISTANCE + 2500; z += 180) {
                 for (const side of [-1, 1]) {
                     if (Math.random() < 0.75) {
@@ -663,6 +843,7 @@
             // Generate Level Obstacles: Gates, Tire Stacks, Enemy Waves
             let cursorZ = 900;
             let waveIndex = 0;
+            const levelScale = 1 + (currentLevel - 1) * 0.22; // Scales difficulty each level
             while (cursorZ < LEVEL_DISTANCE - 900) {
                 waveIndex++;
                 const difficulty = cursorZ / LEVEL_DISTANCE;
@@ -709,11 +890,11 @@
                     obstacles.push(makeGate(ROAD_HALF_WIDTH * 0.5, rightOp));
                     cursorZ += 1750;
                 } else if (waveIndex % 3 === 2) {
-                    // Row of 3 Destructible Tire Stacks (Medium difficulty scaling)
-                    const baseHp = Math.floor(24 + difficulty * 310);
+                    // Row of 3 Destructible Tire Stacks (scales with level)
+                    const baseHp = Math.floor((24 + difficulty * 310) * levelScale);
                     const lanes = [-ROAD_HALF_WIDTH * 0.62, 0, ROAD_HALF_WIDTH * 0.62];
                     lanes.forEach((lx, i) => {
-                        const hp = baseHp + i * Math.floor(14 + difficulty * 85);
+                        const hp = baseHp + i * Math.floor((14 + difficulty * 85) * levelScale);
                         obstacles.push({
                             type: 'tires',
                             x: lx,
@@ -730,18 +911,19 @@
                     // Construction Hurdle Wave (concrete barriers, oil barrels, boulder piles)
                     const hurdleKinds = ['barrier', 'barrel', 'boulder'];
                     const count = Math.floor(4 + difficulty * 6);
-                    const baseHurdleHp = Math.floor(16 + difficulty * 155);
+                    const baseHurdleHp = Math.floor((16 + difficulty * 155) * levelScale);
                     for (let i = 0; i < count; i++) {
                         const kind = hurdleKinds[Math.floor(Math.random() * hurdleKinds.length)];
                         const laneX = (Math.random() - 0.5) * ROAD_HALF_WIDTH * 1.45;
+                        const hHp = baseHurdleHp + Math.floor(Math.random() * (12 + difficulty * 50) * levelScale);
                         obstacles.push({
                             type: 'hurdle',
                             kind,
                             x: laneX,
                             z: cursorZ + (Math.random() - 0.5) * 320,
                             width: kind === 'barrier' ? 110 : (kind === 'boulder' ? 88 : 68),
-                            hp: baseHurdleHp + Math.floor(Math.random() * (12 + difficulty * 50)),
-                            maxHp: baseHurdleHp + Math.floor(Math.random() * (12 + difficulty * 50)),
+                            hp: hHp,
+                            maxHp: hHp,
                             flash: 0,
                             shake: 0
                         });
@@ -750,7 +932,8 @@
                 }
             }
 
-            // Mid-Canyon Villain Boss (50% mark - Medium difficulty)
+            // Mid-Canyon Villain Boss (50% mark - scales with level)
+            const midBossHp = Math.floor(560 * levelScale);
             obstacles.push({
                 type: 'boss',
                 name: 'IRON CRUSHER',
@@ -758,16 +941,17 @@
                 x: 0,
                 z: LEVEL_DISTANCE * 0.5,
                 width: 190,
-                hp: 560,
-                maxHp: 560,
+                hp: midBossHp,
+                maxHp: midBossHp,
                 flash: 0,
                 shake: 0,
-                shootCooldown: 1.25,
+                shootCooldown: Math.max(0.65, 1.25 - (currentLevel - 1) * 0.08),
                 moveDir: 1,
-                moveSpeed: 145
+                moveSpeed: 145 + (currentLevel - 1) * 12
             });
 
-            // Final Canyon Villain Boss (near the finish line - Medium difficulty)
+            // Final Canyon Villain Boss (near the finish line - scales with level)
+            const finalBossHp = Math.floor(1200 * levelScale);
             obstacles.push({
                 type: 'boss',
                 name: 'MECHA DOZER KING',
@@ -775,13 +959,13 @@
                 x: 0,
                 z: LEVEL_DISTANCE - 1050,
                 width: 240,
-                hp: 1200,
-                maxHp: 1200,
+                hp: finalBossHp,
+                maxHp: finalBossHp,
                 flash: 0,
                 shake: 0,
-                shootCooldown: 0.9,
+                shootCooldown: Math.max(0.45, 0.9 - (currentLevel - 1) * 0.07),
                 moveDir: -1,
-                moveSpeed: 180
+                moveSpeed: 180 + (currentLevel - 1) * 15
             });
 
             // Finish Line Banner
@@ -870,15 +1054,24 @@
             // Reset power/upgrades to base level after every level
             upgrades = { ...DEFAULT_UPGRADES };
             StorageService.saveUpgrades(upgrades);
+            if (won) {
+                currentLevel += 1;
+                try { localStorage.setItem(LEVEL_KEY, currentLevel.toString()); } catch (e) {}
+            }
+            // Sync coins, level, and high score to FastAPI backend
+            const runScore = Math.floor(runCoins + (won ? currentLevel * 100 : Math.floor((distance / LEVEL_DISTANCE) * 100)));
+            apiSyncProgress(runScore).then(() => loadHighScores());
             updateStoreUI();
+            updateLevelBadge();
 
             hud.classList.add('hidden');
             endScreen.classList.remove('hidden');
             const progressPct = Math.min(100, Math.floor((distance / LEVEL_DISTANCE) * 100));
             document.getElementById('endTitle').textContent = won ? 'VICTORY!' : 'DEFEAT!';
             document.getElementById('endSubtitle').textContent = won
-                ? 'You conquered the canyon and defeated the bosses!'
+                ? `Level ${currentLevel - 1} cleared! Ready for ${getCurrentTerrain().name}?`
                 : 'Your fleet was destroyed. Upgrade and try again!';
+            document.getElementById('playAgainBtn').textContent = won ? 'NEXT LEVEL' : 'PLAY AGAIN';
             document.getElementById('endCoins').textContent = formatNum(runCoins);
             document.getElementById('endProgress').textContent = progressPct + '%';
             if (won) playSound('win');
@@ -962,6 +1155,44 @@
 
         document.getElementById('buyDmgBtn').addEventListener('click', () => buyUpgrade('dmg'));
         document.getElementById('buyRateBtn').addEventListener('click', () => buyUpgrade('rate'));
+        document.getElementById('loginBtn').addEventListener('click', async () => {
+            const username = document.getElementById('loginUsername').value.trim();
+            const email = document.getElementById('loginEmail').value.trim();
+            const errEl = document.getElementById('loginError');
+            errEl.textContent = '';
+
+            if (!username || !email) {
+                errEl.textContent = 'Both username and email are required.';
+                return;
+            }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                errEl.textContent = 'Please enter a valid email.';
+                return;
+            }
+            try {
+                const user = await apiLogin(email, username);
+                currentUser = user;
+                coins = user.coins;
+                currentLevel = user.level;
+                StorageService.saveTotalCoins(coins);
+                localStorage.setItem(LEVEL_KEY, currentLevel.toString());
+                localStorage.setItem(USER_SESSION_KEY, JSON.stringify(currentUser));
+                coinCountEl.textContent = formatNum(coins);
+                updateUserUI();
+                updateStoreUI();
+                updateLevelBadge();
+                loadHighScores();
+                playSound('gateGood');
+            } catch (e) {
+                errEl.textContent = e.message || 'API unreachable.';
+            }
+        });
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            currentUser = null;
+            localStorage.removeItem(USER_SESSION_KEY);
+            updateUserUI();
+        });
+        document.getElementById('refreshScoresBtn').addEventListener('click', loadHighScores);
         document.getElementById('restartPauseBtn').addEventListener('click', startGame);
         document.getElementById('menuPauseBtn').addEventListener('click', () => {
             gameState = 'menu';
@@ -1061,9 +1292,9 @@
                 sw.radius = sw.maxRadius * (1 - Math.pow(1 - progress, 3));
                 if (sw.life <= 0) shockwaves.splice(i, 1);
             }
-
-            // Advance distance
-            distance += PLAYER_SPEED_Z * dt;
+            // Advance distance (slightly faster each level)
+            const levelSpeed = PLAYER_SPEED_Z + Math.min(180, (currentLevel - 1) * 18);
+            distance += levelSpeed * dt;
             const progressPct = Math.min(100, Math.floor((distance / LEVEL_DISTANCE) * 100));
             progressBar.style.width = progressPct + '%';
             progressText.textContent = progressPct + '%';
@@ -1360,23 +1591,24 @@
 
         function drawSkyAndCanyon() {
             const horizonY = height * 0.24;
+            const terrain = getCurrentTerrain();
 
-            // Bright Blue Sky
+            // Sky
             const skyGrad = ctx.createLinearGradient(0, 0, 0, horizonY + 40);
-            skyGrad.addColorStop(0, '#1fa2ff');
-            skyGrad.addColorStop(1, '#5bc8ff');
+            skyGrad.addColorStop(0, terrain.skyTop);
+            skyGrad.addColorStop(1, terrain.skyBot);
             ctx.fillStyle = skyGrad;
             ctx.fillRect(0, 0, width, horizonY + 60);
 
-            // Sandy Yellow Desert Ground
+            // Ground
             const sandGrad = ctx.createLinearGradient(0, horizonY, 0, height);
-            sandGrad.addColorStop(0, '#fcd34d');
-            sandGrad.addColorStop(0.5, '#fbbf24');
-            sandGrad.addColorStop(1, '#f59e0b');
+            sandGrad.addColorStop(0, terrain.groundTop);
+            sandGrad.addColorStop(0.5, terrain.groundMid);
+            sandGrad.addColorStop(1, terrain.groundBot);
             ctx.fillStyle = sandGrad;
             ctx.fillRect(0, horizonY, width, height - horizonY);
 
-            // Left & Right Low-Poly Orange/Terracotta Canyon Cliff Walls
+            // Left & Right Low-Poly Cliff Walls
             const wallSegments = 10;
             const segDepth = VIEW_DIST / wallSegments;
             const scrollOffset = distance % segDepth;
@@ -1405,11 +1637,11 @@
                     ctx.lineTo(t1.x, t1.y);
                     ctx.closePath();
 
-                    // Faceted terracotta shading
+                    // Faceted wall shading
                     const shade = (distIdx % 3);
-                    ctx.fillStyle = shade === 0 ? '#e65a28' : (shade === 1 ? '#d94e1f' : '#f06b36');
+                    ctx.fillStyle = terrain.wall[shade];
                     ctx.fill();
-                    ctx.strokeStyle = 'rgba(180, 60, 20, 0.25)';
+                    ctx.strokeStyle = 'rgba(0, 0, 0, 0.15)';
                     ctx.lineWidth = 1;
                     ctx.stroke();
 
@@ -1421,20 +1653,20 @@
                     ctx.lineTo(side === -1 ? -40 : width + 40, t2.y - 30);
                     ctx.lineTo(side === -1 ? -40 : width + 40, t1.y - 30);
                     ctx.closePath();
-                    ctx.fillStyle = shade === 0 ? '#f47b40' : '#ea642c';
+                    ctx.fillStyle = terrain.wallTop[shade === 0 ? 0 : 1];
                     ctx.fill();
                 }
             }
 
-            // Cracked Dark Gray Asphalt Road
+            // Road Surface
             const rNearL = project(-ROAD_HALF_WIDTH, 0, -250);
             const rNearR = project(ROAD_HALF_WIDTH, 0, -250);
             const rFarL = project(-ROAD_HALF_WIDTH, 0, VIEW_DIST);
             const rFarR = project(ROAD_HALF_WIDTH, 0, VIEW_DIST);
 
             const roadGrad = ctx.createLinearGradient(0, horizonY, 0, height);
-            roadGrad.addColorStop(0, '#52525b');
-            roadGrad.addColorStop(1, '#3f3f46');
+            roadGrad.addColorStop(0, terrain.roadTop);
+            roadGrad.addColorStop(1, terrain.roadBot);
             ctx.fillStyle = roadGrad;
             ctx.beginPath();
             ctx.moveTo(rNearL.x, rNearL.y);
@@ -1444,12 +1676,12 @@
             ctx.closePath();
             ctx.fill();
 
-            // White Edge Lines
+            // Edge Lines
             const edgeOffset = ROAD_HALF_WIDTH - 24;
             for (const s of [-1, 1]) {
                 const eNear = project(s * edgeOffset, 0, -250);
                 const eFar = project(s * edgeOffset, 0, VIEW_DIST);
-                ctx.strokeStyle = 'rgba(255,255,255,0.9)';
+                ctx.strokeStyle = terrain.edgeLine;
                 ctx.lineWidth = Math.max(2, 12 * eNear.scale * 0.45);
                 ctx.beginPath();
                 ctx.moveTo(eNear.x, eNear.y);
@@ -1457,10 +1689,10 @@
                 ctx.stroke();
             }
 
-            // Dashed Yellow Center Line
+            // Dashed Center Line
             const dashPeriod = 220;
             const dashOffset = distance % dashPeriod;
-            ctx.strokeStyle = '#facc15';
+            ctx.strokeStyle = terrain.centerLine;
             for (let z = -dashOffset; z < VIEW_DIST; z += dashPeriod) {
                 const z1 = Math.max(-200, z);
                 const z2 = Math.min(VIEW_DIST, z + 110);
@@ -2284,6 +2516,8 @@
 
         // Initialize background preview & start animation loop
         initGame();
+        updateUserUI();
+        loadHighScores();
         window.onload = function () {
             lastTime = performance.now();
             requestAnimationFrame(gameLoop);
