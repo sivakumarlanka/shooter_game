@@ -11,7 +11,22 @@
             box-sizing: border-box;
             user-select: none;
             -webkit-user-select: none;
+        }
+        canvas {
             touch-action: none;
+        }
+        input {
+            user-select: text;
+            -webkit-user-select: text;
+        }
+        .ios-scroll {
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            touch-action: pan-y;
+            overscroll-behavior: contain;
+        }
+        .ios-scroll * {
+            touch-action: pan-y;
         }
         html, body {
             margin: 0;
@@ -120,7 +135,7 @@
 
     <!-- Start Screen Overlay -->
     <div id="startScreen" class="absolute inset-0 flex items-center justify-center bg-slate-950/35 backdrop-blur-[2px] p-3 sm:p-4 z-20 overflow-hidden">
-        <div class="flex flex-col items-center text-center max-w-md w-full max-h-[92vh] overflow-y-auto bg-gradient-to-b from-amber-100 to-orange-200 border-4 border-amber-900 rounded-3xl p-4 sm:p-5 shadow-2xl" style="touch-action: pan-y;">
+        <div class="ios-scroll flex flex-col items-center text-center max-w-md w-full max-h-[92vh] max-h-[92dvh] bg-gradient-to-b from-amber-100 to-orange-200 border-4 border-amber-900 rounded-3xl p-4 sm:p-5 shadow-2xl">
             <div class="w-full flex items-center justify-between mb-1.5 shrink-0">
                 <div id="levelBadge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-600 text-white text-[11px] font-bold uppercase tracking-wider border border-orange-900">
                     Level 1 • Desert Canyon
