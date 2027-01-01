@@ -71,8 +71,21 @@
                     <div id="progressBar" class="h-full bg-gradient-to-r from-sky-400 via-blue-500 to-cyan-300 transition-all duration-75" style="width: 0%;"></div>
                     <span id="progressText" class="absolute inset-0 flex items-center justify-center text-[11px] sm:text-xs font-bold text-white tracking-wide drop-shadow">0%</span>
                 </div>
-                <!-- Finish Flag Marker -->
+                <!-- Villain Boss Flags & Finish Flag Markers -->
                 <div class="relative w-full">
+                    <!-- Mid-Boss Marker (50%) -->
+                    <div class="absolute -top-7 left-1/2 -translate-x-1/2 text-red-500 drop-shadow" title="Mid-Boss: Iron Crusher">
+                        <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M5 3v18h2v-7h12l-2.5-4L19 6H7V3H5z"/>
+                        </svg>
+                    </div>
+                    <!-- Final Boss Marker (~94%) -->
+                    <div class="absolute -top-7 left-[94%] -translate-x-1/2 text-rose-500 drop-shadow" title="Final Boss: Mecha Dozer King">
+                        <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2C7.58 2 4 5.58 4 10c0 2.74 1.38 5.15 3.5 6.59V19a1 1 0 0 0 1 1h7a1 1 0 0 0 1-1v-2.41C18.62 15.15 20 12.74 20 10c0-4.42-3.58-8-8-8zm-3 10a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm6 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/>
+                        </svg>
+                    </div>
+                    <!-- Finish Flag Marker -->
                     <div class="absolute -top-6 -right-3 text-sky-950 drop-shadow">
                         <svg class="w-6 h-6 sm:w-7 sm:h-7" viewBox="0 0 24 24" fill="none">
                             <path d="M5 3V21" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
@@ -100,25 +113,113 @@
                 🔊 SFX: ON
             </button>
             <div class="px-3 py-1 rounded-full bg-slate-900/50 text-white text-xs sm:text-sm font-bold backdrop-blur-sm border border-white/20">
-                SQUAD: <span id="squadCountHud" class="text-yellow-300">8</span>
+                DOZERS: <span id="squadCountHud" class="text-yellow-300">1</span>
             </div>
         </div>
     </div>
 
     <!-- Start Screen Overlay -->
     <div id="startScreen" class="absolute inset-0 flex flex-col items-center justify-center bg-slate-950/35 backdrop-blur-[2px] p-4 z-20">
-        <div class="flex flex-col items-center text-center max-w-md w-full bg-gradient-to-b from-amber-100 to-orange-200 border-4 border-amber-900 rounded-3xl p-6 sm:p-8 shadow-2xl">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-600 text-white text-xs font-bold uppercase tracking-wider mb-3 border border-orange-900">
-                Desert Canyon Shooter
+        <div class="flex flex-col items-center text-center max-w-md w-full bg-gradient-to-b from-amber-100 to-orange-200 border-4 border-amber-900 rounded-3xl p-5 sm:p-6 shadow-2xl">
+            <div class="w-full flex items-center justify-between mb-2">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-600 text-white text-[11px] font-bold uppercase tracking-wider border border-orange-900">
+                    Dozer Fleet
+                </div>
+                <div class="flex items-center bg-gradient-to-b from-sky-400 to-blue-600 border-2 border-blue-900 rounded-full pl-3 pr-1 py-0.5 hud-shadow">
+                    <span id="storeCoinCount" class="text-white font-bold text-sm mr-1.5 tracking-wide text-outline">0</span>
+                    <div class="w-6 h-6 rounded-full bg-gradient-to-br from-yellow-200 via-yellow-400 to-amber-500 border-2 border-amber-700 flex items-center justify-center text-amber-800 font-extrabold text-[10px]">$</div>
+                </div>
             </div>
-            <h1 class="text-4xl sm:text-5xl font-bold text-white text-outline tracking-wide mb-2">CANYON SQUAD</h1>
-            <p class="text-amber-950 font-semibold text-sm sm:text-base mb-6">
-                Lead your squad down the canyon road! Blast tire stacks, pass through blue gates to multiply your troops, and defeat the red enemies.
+
+            <h1 class="text-3xl sm:text-4xl font-bold text-white text-outline tracking-wide mb-1">CANYON DOZERS</h1>
+            <p class="text-amber-950 font-semibold text-xs sm:text-sm mb-3">
+                Upgrade your fleet before rolling into the canyon!
             </p>
+
+            <!-- Upgrade Store Panel -->
+            <div class="w-full bg-amber-950/15 border-2 border-amber-900/30 rounded-2xl p-2.5 mb-3 space-y-2">
+                <!-- Firepower -->
+                <div class="flex items-center justify-between bg-white/90 border-2 border-amber-800/30 rounded-xl px-3 py-2 shadow-sm">
+                    <div class="text-left">
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-sm font-bold text-slate-900">Firepower</span>
+                            <span id="upgDmgLvl" class="px-1.5 py-0.5 rounded bg-amber-200 text-amber-900 text-[10px] font-extrabold">Lv.1</span>
+                        </div>
+                        <div id="upgDmgDesc" class="text-[11px] font-semibold text-slate-600">+0% blast damage</div>
+                    </div>
+                    <button id="buyDmgBtn" class="btn-bounce px-3 py-1.5 rounded-lg bg-gradient-to-b from-emerald-400 to-green-600 border-2 border-green-900 text-white text-xs font-bold hud-shadow min-w-[72px]">
+                        120 $
+                    </button>
+                </div>
+
+                <!-- Fire Rate -->
+                <div class="flex items-center justify-between bg-white/90 border-2 border-amber-800/30 rounded-xl px-3 py-2 shadow-sm">
+                    <div class="text-left">
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-sm font-bold text-slate-900">Fire Rate</span>
+                            <span id="upgRateLvl" class="px-1.5 py-0.5 rounded bg-amber-200 text-amber-900 text-[10px] font-extrabold">Lv.1</span>
+                        </div>
+                        <div id="upgRateDesc" class="text-[11px] font-semibold text-slate-600">+0% faster shots</div>
+                    </div>
+                    <button id="buyRateBtn" class="btn-bounce px-3 py-1.5 rounded-lg bg-gradient-to-b from-emerald-400 to-green-600 border-2 border-green-900 text-white text-xs font-bold hud-shadow min-w-[72px]">
+                        150 $
+                    </button>
+                </div>
+            </div>
+
+            <!-- Vehicle Selector -->
+            <div class="w-full mb-4">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-amber-950 mb-1.5">Select Vehicle</div>
+                <div id="vehicleSelector" class="grid grid-cols-4 sm:grid-cols-7 gap-1.5">
+                    <button type="button" data-vehicle="dozer" class="vehicle-btn btn-bounce flex flex-col items-center py-2 px-1 rounded-xl border-2 border-blue-900 bg-sky-400 text-white shadow">
+                        <span class="text-lg leading-none">🚜</span>
+                        <span class="text-[9px] font-bold mt-1">Dozer</span>
+                        <span class="text-[8px] font-bold opacity-90">1.0x PWR</span>
+                        <span class="veh-price text-[8px] font-extrabold mt-0.5 px-1 rounded bg-black/15">OWNED</span>
+                    </button>
+                    <button type="button" data-vehicle="truck" class="vehicle-btn btn-bounce flex flex-col items-center py-2 px-1 rounded-xl border-2 border-amber-800/40 bg-white/85 text-slate-800 shadow-sm">
+                        <span class="text-lg leading-none">🚚</span>
+                        <span class="text-[9px] font-bold mt-1">Truck</span>
+                        <span class="text-[8px] font-bold opacity-90">1.2x PWR</span>
+                        <span class="veh-price text-[8px] font-extrabold mt-0.5 px-1 rounded bg-amber-200 text-amber-900">150$</span>
+                    </button>
+                    <button type="button" data-vehicle="excavator" class="vehicle-btn btn-bounce flex flex-col items-center py-2 px-1 rounded-xl border-2 border-amber-800/40 bg-white/85 text-slate-800 shadow-sm">
+                        <span class="text-lg leading-none">🚧</span>
+                        <span class="text-[9px] font-bold mt-1">Excavator</span>
+                        <span class="text-[8px] font-bold opacity-90">1.45x PWR</span>
+                        <span class="veh-price text-[8px] font-extrabold mt-0.5 px-1 rounded bg-amber-200 text-amber-900">300$</span>
+                    </button>
+                    <button type="button" data-vehicle="crane" class="vehicle-btn btn-bounce flex flex-col items-center py-2 px-1 rounded-xl border-2 border-amber-800/40 bg-white/85 text-slate-800 shadow-sm">
+                        <span class="text-lg leading-none">🏗️</span>
+                        <span class="text-[9px] font-bold mt-1">Crane</span>
+                        <span class="text-[8px] font-bold opacity-90">1.7x PWR</span>
+                        <span class="veh-price text-[8px] font-extrabold mt-0.5 px-1 rounded bg-amber-200 text-amber-900">500$</span>
+                    </button>
+                    <button type="button" data-vehicle="loader" class="vehicle-btn btn-bounce flex flex-col items-center py-2 px-1 rounded-xl border-2 border-amber-800/40 bg-white/85 text-slate-800 shadow-sm">
+                        <span class="text-lg leading-none">🧱</span>
+                        <span class="text-[9px] font-bold mt-1">Loader</span>
+                        <span class="text-[8px] font-bold opacity-90">1.95x PWR</span>
+                        <span class="veh-price text-[8px] font-extrabold mt-0.5 px-1 rounded bg-amber-200 text-amber-900">750$</span>
+                    </button>
+                    <button type="button" data-vehicle="roller" class="vehicle-btn btn-bounce flex flex-col items-center py-2 px-1 rounded-xl border-2 border-amber-800/40 bg-white/85 text-slate-800 shadow-sm">
+                        <span class="text-lg leading-none">🛞</span>
+                        <span class="text-[9px] font-bold mt-1">Roller</span>
+                        <span class="text-[8px] font-bold opacity-90">2.2x PWR</span>
+                        <span class="veh-price text-[8px] font-extrabold mt-0.5 px-1 rounded bg-amber-200 text-amber-900">1K$</span>
+                    </button>
+                    <button type="button" data-vehicle="mixer" class="vehicle-btn btn-bounce flex flex-col items-center py-2 px-1 rounded-xl border-2 border-amber-800/40 bg-white/85 text-slate-800 shadow-sm">
+                        <span class="text-lg leading-none">🚛</span>
+                        <span class="text-[9px] font-bold mt-1">Mixer</span>
+                        <span class="text-[8px] font-bold opacity-90">2.5x PWR</span>
+                        <span class="veh-price text-[8px] font-extrabold mt-0.5 px-1 rounded bg-amber-200 text-amber-900">1.5K$</span>
+                    </button>
+                </div>
+            </div>
+
             <button id="startBtn" class="btn-bounce w-full py-3.5 sm:py-4 rounded-2xl bg-gradient-to-b from-sky-400 to-blue-600 hover:from-sky-300 hover:to-blue-500 border-4 border-blue-950 text-white text-2xl font-bold tracking-wider hud-shadow transition">
                 PLAY
             </button>
-            <p class="text-amber-900/80 text-xs font-semibold mt-4">
+            <p class="text-amber-900/80 text-xs font-semibold mt-3">
                 Drag, move mouse, or use ← / → (A / D) keys to steer
             </p>
         </div>
@@ -128,11 +229,38 @@
     <div id="pauseScreen" class="hidden absolute inset-0 flex flex-col items-center justify-center bg-slate-950/50 backdrop-blur-sm p-4 z-20">
         <div class="flex flex-col items-center text-center max-w-xs w-full bg-white border-4 border-slate-900 rounded-3xl p-6 shadow-2xl">
             <h2 class="text-3xl font-bold text-slate-900 mb-5">PAUSED</h2>
-            <button id="resumeBtn" class="btn-bounce w-full py-3 rounded-xl bg-gradient-to-b from-sky-400 to-blue-600 border-2 border-blue-900 text-white text-xl font-bold hud-shadow mb-3">
+            <button id="resumeBtn" class="btn-bounce w-full py-3.5 rounded-2xl bg-gradient-to-b from-emerald-400 to-green-600 border-4 border-green-900 text-white text-xl font-bold tracking-wide hud-shadow mb-2.5">
                 RESUME
             </button>
-            <button id="restartPauseBtn" class="btn-bounce w-full py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 border-2 border-slate-400 text-slate-800 text-base font-bold">
+            <button id="restartPauseBtn" class="btn-bounce w-full py-2.5 rounded-xl bg-gradient-to-b from-amber-300 to-amber-500 border-2 border-amber-800 text-amber-950 text-base font-bold tracking-wide hud-shadow mb-2.5">
                 RESTART
+            </button>
+            <button id="menuPauseBtn" class="btn-bounce w-full py-2.5 rounded-xl bg-gradient-to-b from-slate-200 to-slate-300 border-2 border-slate-500 text-slate-900 text-base font-bold tracking-wide hud-shadow">
+                MAIN MENU
+            </button>
+        </div>
+    </div>
+
+    <!-- Win / Game Over Overlay -->
+    <div id="endScreen" class="hidden absolute inset-0 flex flex-col items-center justify-center bg-slate-950/55 backdrop-blur-sm p-4 z-20">
+        <div class="flex flex-col items-center text-center max-w-sm w-full bg-gradient-to-b from-sky-100 to-white border-4 border-slate-900 rounded-3xl p-6 sm:p-8 shadow-2xl">
+            <h2 id="endTitle" class="text-4xl font-bold text-white text-outline mb-2">VICTORY!</h2>
+            <p id="endSubtitle" class="text-slate-700 font-semibold text-sm sm:text-base mb-5">You conquered the canyon!</p>
+            <div class="grid grid-cols-2 gap-3 w-full mb-6">
+                <div class="bg-amber-100 border-2 border-amber-400 rounded-xl p-3">
+                    <div class="text-xs font-bold text-amber-800 uppercase">Coins</div>
+                    <div id="endCoins" class="text-2xl font-bold text-amber-600">0</div>
+                </div>
+                <div class="bg-sky-100 border-2 border-sky-400 rounded-xl p-3">
+                    <div class="text-xs font-bold text-sky-800 uppercase">Progress</div>
+                    <div id="endProgress" class="text-2xl font-bold text-sky-600">100%</div>
+                </div>
+            </div>
+            <button id="playAgainBtn" class="btn-bounce w-full py-3.5 rounded-2xl bg-gradient-to-b from-emerald-400 to-green-600 border-4 border-green-900 text-white text-xl font-bold tracking-wide hud-shadow mb-2.5">
+                PLAY AGAIN
+            </button>
+            <button id="openStoreBtn" class="btn-bounce w-full py-2.5 rounded-xl bg-gradient-to-b from-amber-300 to-amber-500 border-2 border-amber-800 text-amber-950 text-base font-bold tracking-wide hud-shadow">
+                UPGRADE STORE
             </button>
         </div>
     </div>
@@ -229,22 +357,29 @@
                     osc.start(now);
                     osc.stop(now + 0.19);
                 } else if (type === 'gateGood') {
-                    osc.type = 'sine';
-                    osc.frequency.setValueAtTime(440, now);
-                    osc.frequency.setValueAtTime(660, now + 0.06);
-                    osc.frequency.setValueAtTime(880, now + 0.12);
-                    gain.gain.setValueAtTime(0.09, now);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
-                    osc.start(now);
-                    osc.stop(now + 0.23);
+                    const freqs = [440, 554.37, 659.25, 880];
+                    freqs.forEach((f, idx) => {
+                        const o = audioCtx.createOscillator();
+                        const g = audioCtx.createGain();
+                        o.type = idx % 2 === 0 ? 'triangle' : 'sine';
+                        o.connect(g);
+                        g.connect(audioCtx.destination);
+                        const t = now + idx * 0.045;
+                        o.frequency.setValueAtTime(f, t);
+                        o.frequency.exponentialRampToValueAtTime(f * 1.12, t + 0.18);
+                        g.gain.setValueAtTime(0.07, t);
+                        g.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
+                        o.start(t);
+                        o.stop(t + 0.25);
+                    });
                 } else if (type === 'gateBad') {
                     osc.type = 'sawtooth';
-                    osc.frequency.setValueAtTime(200, now);
-                    osc.frequency.linearRampToValueAtTime(95, now + 0.2);
-                    gain.gain.setValueAtTime(0.08, now);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+                    osc.frequency.setValueAtTime(160, now);
+                    osc.frequency.exponentialRampToValueAtTime(65, now + 0.25);
+                    gain.gain.setValueAtTime(0.11, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
                     osc.start(now);
-                    osc.stop(now + 0.21);
+                    osc.stop(now + 0.27);
                 } else if (type === 'win') {
                     osc.type = 'triangle';
                     osc.frequency.setValueAtTime(523.25, now);
@@ -265,20 +400,158 @@
         let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
         const LEVEL_DISTANCE = 18000;
-        const PLAYER_SPEED_Z = 220;
+        const PLAYER_SPEED_Z = 250; // Medium difficulty speed
         const VIEW_DIST = 2600;
         const ROAD_HALF_WIDTH = 340; // Logical half-width of road
 
+        // Storage Layer (Swap these methods with fetch() API calls later)
+        const STORAGE_KEY = 'canyon_dozers_total_coins';
+        const UPGRADES_KEY = 'canyon_dozers_upgrades';
+        const VEHICLE_KEY = 'canyon_dozers_vehicle';
+        const UNLOCKED_VEHICLES_KEY = 'canyon_dozers_unlocked_vehicles';
+        const DEFAULT_UPGRADES = { dozers: 1, dmg: 1, rate: 1 };
+        const VALID_VEHICLES = ['dozer', 'truck', 'excavator', 'crane', 'loader', 'roller', 'mixer'];
+        const VEHICLE_PRICES = {
+            dozer: 0,
+            truck: 150,
+            excavator: 300,
+            crane: 500,
+            loader: 750,
+            roller: 1000,
+            mixer: 1500
+        };
+        const VEHICLE_POWER = {
+            dozer:     { dmg: 1.0,  rate: 1.0 },
+            truck:     { dmg: 1.2,  rate: 1.05 },
+            excavator: { dmg: 1.45, rate: 1.1 },
+            crane:     { dmg: 1.7,  rate: 1.15 },
+            loader:    { dmg: 1.95, rate: 1.2 },
+            roller:    { dmg: 2.2,  rate: 1.25 },
+            mixer:     { dmg: 2.5,  rate: 1.3 }
+        };
+        let unlockedVehicles = ['dozer'];
+        try {
+            const savedUnlocked = JSON.parse(localStorage.getItem(UNLOCKED_VEHICLES_KEY) || '[]');
+            if (Array.isArray(savedUnlocked)) {
+                unlockedVehicles = Array.from(new Set(['dozer', ...savedUnlocked.filter(v => VALID_VEHICLES.includes(v))]));
+            }
+        } catch (e) {}
+        let selectedVehicle = 'dozer';
+        try {
+            const savedVeh = localStorage.getItem(VEHICLE_KEY);
+            if (VALID_VEHICLES.includes(savedVeh) && unlockedVehicles.includes(savedVeh)) selectedVehicle = savedVeh;
+        } catch (e) {}
+
+        const StorageService = {
+            loadTotalCoins() {
+                try {
+                    const val = parseInt(localStorage.getItem(STORAGE_KEY), 10);
+                    return isNaN(val) ? 0 : Math.max(0, val);
+                } catch (e) {
+                    return 0;
+                }
+            },
+            saveTotalCoins(total) {
+                try {
+                    localStorage.setItem(STORAGE_KEY, Math.floor(total).toString());
+                } catch (e) {
+                    // Ignore storage quota or privacy-mode errors
+                }
+            },
+            loadUpgrades() {
+                try {
+                    const raw = localStorage.getItem(UPGRADES_KEY);
+                    if (!raw) return { ...DEFAULT_UPGRADES };
+                    const parsed = JSON.parse(raw);
+                    return {
+                        dozers: Math.max(1, parseInt(parsed.dozers, 10) || 1),
+                        dmg: Math.max(1, parseInt(parsed.dmg, 10) || 1),
+                        rate: Math.max(1, parseInt(parsed.rate, 10) || 1)
+                    };
+                } catch (e) {
+                    return { ...DEFAULT_UPGRADES };
+                }
+            },
+            saveUpgrades(upg) {
+                try {
+                    localStorage.setItem(UPGRADES_KEY, JSON.stringify(upg));
+                } catch (e) {
+                    // Ignore storage quota or privacy-mode errors
+                }
+            }
+        };
+
+        let upgrades = StorageService.loadUpgrades();
+
+        function getUpgradeCost(type, level) {
+            if (type === 'dozers') return Math.floor(100 * Math.pow(1.65, level - 1));
+            if (type === 'dmg') return Math.floor(120 * Math.pow(1.55, level - 1));
+            return Math.floor(150 * Math.pow(1.6, level - 1));
+        }
+
+        function updateStoreUI() {
+            const storeCoinEl = document.getElementById('storeCoinCount');
+            if (storeCoinEl) storeCoinEl.textContent = formatNum(coins);
+
+            const configs = [
+                {
+                    key: 'dmg', lvlId: 'upgDmgLvl', descId: 'upgDmgDesc', btnId: 'buyDmgBtn',
+                    desc: (lvl) => `+${(lvl - 1) * 25}% blast damage`
+                },
+                {
+                    key: 'rate', lvlId: 'upgRateLvl', descId: 'upgRateDesc', btnId: 'buyRateBtn',
+                    desc: (lvl) => `+${(lvl - 1) * 15}% faster shots`
+                }
+            ];
+
+            configs.forEach(cfg => {
+                const lvl = upgrades[cfg.key];
+                const cost = getUpgradeCost(cfg.key, lvl);
+                const lvlEl = document.getElementById(cfg.lvlId);
+                const descEl = document.getElementById(cfg.descId);
+                const btnEl = document.getElementById(cfg.btnId);
+                if (!lvlEl || !descEl || !btnEl) return;
+
+                lvlEl.textContent = `Lv.${lvl}`;
+                descEl.textContent = cfg.desc(lvl);
+                btnEl.textContent = `${formatNum(cost)} $`;
+
+                const canAfford = coins >= cost;
+                btnEl.disabled = !canAfford;
+                btnEl.className = canAfford
+                    ? 'btn-bounce px-3 py-1.5 rounded-lg bg-gradient-to-b from-emerald-400 to-green-600 border-2 border-green-900 text-white text-xs font-bold hud-shadow min-w-[72px]'
+                    : 'px-3 py-1.5 rounded-lg bg-slate-300 border-2 border-slate-400 text-slate-600 text-xs font-bold min-w-[72px] opacity-80 cursor-not-allowed';
+            });
+            updateVehicleSelectorUI();
+        }
+
+        function buyUpgrade(type) {
+            const cost = getUpgradeCost(type, upgrades[type]);
+            if (coins < cost) return;
+            initAudio();
+            coins -= cost;
+            upgrades[type] += 1;
+            StorageService.saveTotalCoins(coins);
+            StorageService.saveUpgrades(upgrades);
+            coinCountEl.textContent = formatNum(coins);
+            playSound('gateGood');
+            updateStoreUI();
+        }
+
         let gameState = 'menu'; // 'menu', 'playing', 'paused', 'won', 'lost'
         let distance = 0;
-        let coins = 0;
+        let coins = StorageService.loadTotalCoins();
+        let runCoins = 0;
         let playerX = 0; // Logical X on road (-ROAD_HALF_WIDTH to ROAD_HALF_WIDTH)
         let targetX = 0;
-        let squadCount = 8;
+        let squadCount = 1;
         let shootTimer = 0;
         let screenShake = 0;
+        let hitStopTimer = 0;
         let lastTime = 0;
         let animTime = 0;
+        let dozerVisuals = []; // { ox, oz, scale, targetScale, birthTime }
+        let shockwaves = [];   // { x, y, z, radius, maxRadius, color, life, maxLife }
 
         // Input state
         const keys = { left: false, right: false };
@@ -326,6 +599,7 @@
 
         function addCoins(amount) {
             coins += amount;
+            runCoins += amount;
             coinCountEl.textContent = formatNum(coins);
             const el = document.createElement('div');
             el.className = 'coin-float absolute right-1 top-0 text-amber-300/90 font-bold text-xs sm:text-sm drop-shadow';
@@ -337,14 +611,17 @@
         // Initialize Level
         function initGame() {
             distance = 0;
-            coins = 0;
-            coinCountEl.textContent = '0';
+            coins = StorageService.loadTotalCoins();
+            upgrades = StorageService.loadUpgrades();
+            runCoins = 0;
+            coinCountEl.textContent = formatNum(coins);
             playerX = 0;
             targetX = 0;
-            squadCount = 8;
+            squadCount = Math.min(18, upgrades.dozers);
             squadCountHud.textContent = squadCount;
             shootTimer = 0;
             screenShake = 0;
+            hitStopTimer = 0;
             bullets = [];
             enemyBullets = [];
             obstacles = [];
@@ -352,8 +629,10 @@
             particles = [];
             floatingTexts = [];
             roadCracks = [];
-
-            // Generate desert roadside props (rocks, cacti, dead trees)
+            shockwaves = [];
+            dozerVisuals = [];
+            syncDozerFormation(false);
+            updateStoreUI();
             for (let z = 100; z < LEVEL_DISTANCE + 2500; z += 180) {
                 for (const side of [-1, 1]) {
                     if (Math.random() < 0.75) {
@@ -382,42 +661,59 @@
             }
 
             // Generate Level Obstacles: Gates, Tire Stacks, Enemy Waves
-            let cursorZ = 1100;
+            let cursorZ = 900;
             let waveIndex = 0;
             while (cursorZ < LEVEL_DISTANCE - 900) {
                 waveIndex++;
                 const difficulty = cursorZ / LEVEL_DISTANCE;
 
-                if (waveIndex % 3 === 1) {
-                    // Pair of Multiplier/Squad Gates
-                    const leftOp = Math.random() < 0.65 ? '+' : (Math.random() < 0.5 ? 'x' : '-');
-                    const rightOp = leftOp === '-' ? '+' : (Math.random() < 0.5 ? 'x' : '+');
+                if (waveIndex === 1) {
+                    // Opening guaranteed positive gate pair so player feels immediate multiplication
+                    const pairId = 'gate_' + waveIndex;
+                    obstacles.push({
+                        type: 'gate', pairId, x: -ROAD_HALF_WIDTH * 0.5, z: cursorZ,
+                        width: ROAD_HALF_WIDTH * 0.96, op: '+', val: 2, label: '+2', isGood: true, hit: false
+                    });
+                    obstacles.push({
+                        type: 'gate', pairId, x: ROAD_HALF_WIDTH * 0.5, z: cursorZ,
+                        width: ROAD_HALF_WIDTH * 0.96, op: 'x', val: 2, label: 'x2', isGood: true, hit: false
+                    });
+                    cursorZ += 1650;
+                } else if (waveIndex % 3 === 1) {
+                    // Pair of Multiplier/Squad Gates (Medium difficulty: more penalties & tighter choices)
+                    const pairId = 'gate_' + waveIndex;
                     const makeGate = (laneX, op) => {
-                        let val = 5;
-                        if (op === '+') val = 4 + Math.floor(Math.random() * 8);
-                        if (op === 'x') val = 2;
-                        if (op === '-') val = 3 + Math.floor(Math.random() * 5);
+                        let val = 2;
+                        if (op === '+') val = 2 + Math.floor(Math.random() * 3 + difficulty * 4);
+                        if (op === 'x') val = Math.random() < 0.85 ? 2 : 3;
+                        if (op === '-') val = 3 + Math.floor(Math.random() * 5 + difficulty * 6);
+                        if (op === '÷') val = 2;
                         return {
                             type: 'gate',
+                            pairId,
                             x: laneX,
                             z: cursorZ,
-                            width: ROAD_HALF_WIDTH * 0.92,
+                            width: ROAD_HALF_WIDTH * 0.96,
                             op,
                             val,
                             label: `${op}${val}`,
-                            isGood: op !== '-',
+                            isGood: op === '+' || op === 'x',
                             hit: false
                         };
                     };
+                    const leftOp = Math.random() < 0.5 ? '-' : (Math.random() < 0.45 ? '÷' : (Math.random() < 0.65 ? '+' : 'x'));
+                    const rightOp = (leftOp === '-' || leftOp === '÷')
+                        ? (Math.random() < 0.45 ? 'x' : '+')
+                        : (Math.random() < 0.65 ? '-' : '÷');
                     obstacles.push(makeGate(-ROAD_HALF_WIDTH * 0.5, leftOp));
                     obstacles.push(makeGate(ROAD_HALF_WIDTH * 0.5, rightOp));
-                    cursorZ += 1100;
+                    cursorZ += 1750;
                 } else if (waveIndex % 3 === 2) {
-                    // Row of 3 Destructible Tire Stacks
-                    const baseHp = Math.floor(45 + difficulty * 320);
+                    // Row of 3 Destructible Tire Stacks (Medium difficulty scaling)
+                    const baseHp = Math.floor(24 + difficulty * 310);
                     const lanes = [-ROAD_HALF_WIDTH * 0.62, 0, ROAD_HALF_WIDTH * 0.62];
                     lanes.forEach((lx, i) => {
-                        const hp = baseHp + i * Math.floor(20 + difficulty * 90);
+                        const hp = baseHp + i * Math.floor(14 + difficulty * 85);
                         obstacles.push({
                             type: 'tires',
                             x: lx,
@@ -429,26 +725,64 @@
                             shake: 0
                         });
                     });
-                    cursorZ += 1350;
+                    cursorZ += 1250;
                 } else {
-                    // Red Enemy Crowd Wave
-                    const count = Math.floor(8 + difficulty * 24);
-                    const enemyHp = Math.floor(3 + difficulty * 6);
+                    // Construction Hurdle Wave (concrete barriers, oil barrels, boulder piles)
+                    const hurdleKinds = ['barrier', 'barrel', 'boulder'];
+                    const count = Math.floor(4 + difficulty * 6);
+                    const baseHurdleHp = Math.floor(16 + difficulty * 155);
                     for (let i = 0; i < count; i++) {
+                        const kind = hurdleKinds[Math.floor(Math.random() * hurdleKinds.length)];
+                        const laneX = (Math.random() - 0.5) * ROAD_HALF_WIDTH * 1.45;
                         obstacles.push({
-                            type: 'enemy',
-                            x: (Math.random() - 0.5) * ROAD_HALF_WIDTH * 1.4,
-                            z: cursorZ + (Math.random() - 0.5) * 260,
-                            width: 46,
-                            hp: enemyHp,
-                            maxHp: enemyHp,
+                            type: 'hurdle',
+                            kind,
+                            x: laneX,
+                            z: cursorZ + (Math.random() - 0.5) * 320,
+                            width: kind === 'barrier' ? 110 : (kind === 'boulder' ? 88 : 68),
+                            hp: baseHurdleHp + Math.floor(Math.random() * (12 + difficulty * 50)),
+                            maxHp: baseHurdleHp + Math.floor(Math.random() * (12 + difficulty * 50)),
                             flash: 0,
-                            shootCooldown: 1 + Math.random() * 2.5
+                            shake: 0
                         });
                     }
-                    cursorZ += 1300;
+                    cursorZ += 1200;
                 }
             }
+
+            // Mid-Canyon Villain Boss (50% mark - Medium difficulty)
+            obstacles.push({
+                type: 'boss',
+                name: 'IRON CRUSHER',
+                isFinal: false,
+                x: 0,
+                z: LEVEL_DISTANCE * 0.5,
+                width: 190,
+                hp: 560,
+                maxHp: 560,
+                flash: 0,
+                shake: 0,
+                shootCooldown: 1.25,
+                moveDir: 1,
+                moveSpeed: 145
+            });
+
+            // Final Canyon Villain Boss (near the finish line - Medium difficulty)
+            obstacles.push({
+                type: 'boss',
+                name: 'MECHA DOZER KING',
+                isFinal: true,
+                x: 0,
+                z: LEVEL_DISTANCE - 1050,
+                width: 240,
+                hp: 1200,
+                maxHp: 1200,
+                flash: 0,
+                shake: 0,
+                shootCooldown: 0.9,
+                moveDir: -1,
+                moveSpeed: 180
+            });
 
             // Finish Line Banner
             obstacles.push({
@@ -531,24 +865,114 @@
 
         function endGame(won) {
             gameState = won ? 'won' : 'lost';
+            // Persist total coins to browser cache (replace with API call later)
+            StorageService.saveTotalCoins(coins);
+            // Reset power/upgrades to base level after every level
+            upgrades = { ...DEFAULT_UPGRADES };
+            StorageService.saveUpgrades(upgrades);
+            updateStoreUI();
+
             hud.classList.add('hidden');
             endScreen.classList.remove('hidden');
-            const pct = Math.min(100, Math.floor((distance / LEVEL_DISTANCE) * 100));
-            document.getElementById('endTitle').textContent = won ? 'VICTORY!' : 'DEFEATED!';
-            document.getElementById('endTitle').className = won
-                ? 'text-4xl font-bold text-amber-300 text-outline mb-2'
-                : 'text-4xl font-bold text-rose-400 text-outline mb-2';
+            const progressPct = Math.min(100, Math.floor((distance / LEVEL_DISTANCE) * 100));
+            document.getElementById('endTitle').textContent = won ? 'VICTORY!' : 'DEFEAT!';
             document.getElementById('endSubtitle').textContent = won
-                ? `You finished with ${squadCount} soldiers remaining!`
-                : 'Your squad was wiped out in the canyon.';
-            document.getElementById('endCoins').textContent = formatNum(coins);
-            document.getElementById('endProgress').textContent = pct + '%';
+                ? 'You conquered the canyon and defeated the bosses!'
+                : 'Your fleet was destroyed. Upgrade and try again!';
+            document.getElementById('endCoins').textContent = formatNum(runCoins);
+            document.getElementById('endProgress').textContent = progressPct + '%';
             if (won) playSound('win');
+            else playSound('gateBad');
         }
 
         document.getElementById('startBtn').addEventListener('click', startGame);
         document.getElementById('playAgainBtn').addEventListener('click', startGame);
+        document.getElementById('openStoreBtn').addEventListener('click', () => {
+            gameState = 'menu';
+            endScreen.classList.add('hidden');
+            startScreen.classList.remove('hidden');
+            updateStoreUI();
+            updateVehicleSelectorUI();
+        });
+
+        function updateVehicleSelectorUI() {
+            document.querySelectorAll('.vehicle-btn').forEach(btn => {
+                const veh = btn.dataset.vehicle;
+                const price = VEHICLE_PRICES[veh] || 0;
+                const isUnlocked = unlockedVehicles.includes(veh);
+                const isSelected = veh === selectedVehicle && isUnlocked;
+                const canAfford = coins >= price;
+                const priceEl = btn.querySelector('.veh-price');
+
+                if (priceEl) {
+                    if (isUnlocked) {
+                        priceEl.textContent = isSelected ? 'ACTIVE' : 'OWNED';
+                        priceEl.className = isSelected
+                            ? 'veh-price text-[8px] font-extrabold mt-0.5 px-1 rounded bg-blue-900/40 text-white'
+                            : 'veh-price text-[8px] font-extrabold mt-0.5 px-1 rounded bg-emerald-100 text-emerald-800';
+                    } else {
+                        priceEl.textContent = `${formatNum(price)}$`;
+                        priceEl.className = canAfford
+                            ? 'veh-price text-[8px] font-extrabold mt-0.5 px-1 rounded bg-amber-300 text-amber-950'
+                            : 'veh-price text-[8px] font-extrabold mt-0.5 px-1 rounded bg-slate-200 text-slate-500';
+                    }
+                }
+
+                if (isSelected) {
+                    btn.className = 'vehicle-btn btn-bounce flex flex-col items-center py-2 px-1 rounded-xl border-2 border-blue-900 bg-sky-400 text-white shadow';
+                } else if (isUnlocked) {
+                    btn.className = 'vehicle-btn btn-bounce flex flex-col items-center py-2 px-1 rounded-xl border-2 border-emerald-600/60 bg-white/95 text-slate-800 shadow-sm hover:bg-white';
+                } else if (canAfford) {
+                    btn.className = 'vehicle-btn btn-bounce flex flex-col items-center py-2 px-1 rounded-xl border-2 border-amber-500 bg-amber-50 text-slate-800 shadow-sm hover:bg-amber-100';
+                } else {
+                    btn.className = 'vehicle-btn flex flex-col items-center py-2 px-1 rounded-xl border-2 border-slate-300 bg-slate-100/90 text-slate-400 opacity-80 cursor-not-allowed';
+                }
+            });
+        }
+        document.querySelectorAll('.vehicle-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const veh = btn.dataset.vehicle;
+                const price = VEHICLE_PRICES[veh] || 0;
+                initAudio();
+
+                if (!unlockedVehicles.includes(veh)) {
+                    if (coins < price) {
+                        playSound('gateBad');
+                        return;
+                    }
+                    coins -= price;
+                    unlockedVehicles.push(veh);
+                    StorageService.saveTotalCoins(coins);
+                    try { localStorage.setItem(UNLOCKED_VEHICLES_KEY, JSON.stringify(unlockedVehicles)); } catch (e) {}
+                    coinCountEl.textContent = formatNum(coins);
+                    selectedVehicle = veh;
+                    try { localStorage.setItem(VEHICLE_KEY, selectedVehicle); } catch (e) {}
+                    playSound('gateGood');
+                    updateStoreUI();
+                    return;
+                }
+
+                selectedVehicle = veh;
+                try { localStorage.setItem(VEHICLE_KEY, selectedVehicle); } catch (e) {}
+                updateVehicleSelectorUI();
+                playSound('shoot');
+            });
+        });
+        updateVehicleSelectorUI();
+
+        document.getElementById('buyDmgBtn').addEventListener('click', () => buyUpgrade('dmg'));
+        document.getElementById('buyRateBtn').addEventListener('click', () => buyUpgrade('rate'));
         document.getElementById('restartPauseBtn').addEventListener('click', startGame);
+        document.getElementById('menuPauseBtn').addEventListener('click', () => {
+            gameState = 'menu';
+            pauseScreen.classList.add('hidden');
+            hud.classList.add('hidden');
+            startScreen.classList.remove('hidden');
+            pauseIcon.classList.remove('hidden');
+            playIcon.classList.add('hidden');
+            updateStoreUI();
+            updateVehicleSelectorUI();
+        });
         document.getElementById('resumeBtn').addEventListener('click', togglePause);
         pauseBtn.addEventListener('click', togglePause);
         muteBtn.addEventListener('click', () => {
@@ -572,12 +996,71 @@
             }
         }
 
+        // Compute clean V-shape / tight grid formation slots around the lead dozer
+        function getFormationSlot(index) {
+            if (index === 0) return { ox: 0, oz: 0 };
+            const row = Math.ceil((Math.sqrt(1 + 8 * index) - 1) / 2);
+            const posInRow = index - (row * (row - 1)) / 2;
+            const spread = 68;
+            const ox = (posInRow - (row - 1) / 2) * spread;
+            const oz = -row * 52;
+            return { ox, oz };
+        }
+
+        function syncDozerFormation(animateNew = true) {
+            const targetDisplay = Math.min(squadCount, 18);
+            while (dozerVisuals.length < targetDisplay) {
+                const idx = dozerVisuals.length;
+                const slot = getFormationSlot(idx);
+                dozerVisuals.push({
+                    ox: slot.ox,
+                    oz: slot.oz,
+                    scale: animateNew ? 0.05 : 1,
+                    velScale: animateNew ? 10 : 0
+                });
+                if (animateNew) {
+                    spawnBurst(playerX + slot.ox, 28, distance + slot.oz, Math.random() < 0.5 ? '#fde047' : '#38bdf8', 7);
+                }
+            }
+            if (dozerVisuals.length > targetDisplay) {
+                dozerVisuals.length = targetDisplay;
+            }
+            for (let i = 0; i < dozerVisuals.length; i++) {
+                const slot = getFormationSlot(i);
+                dozerVisuals[i].targetOx = slot.ox;
+                dozerVisuals[i].targetOz = slot.oz;
+            }
+        }
+
         // Update Loop
         function update(dt) {
             animTime += dt;
             if (screenShake > 0) screenShake = Math.max(0, screenShake - dt * 28);
 
             if (gameState !== 'playing') return;
+
+            if (hitStopTimer > 0) {
+                hitStopTimer = Math.max(0, hitStopTimer - dt);
+                return;
+            }
+
+            // Smooth spring pop-in & formation lerp for bulldozers
+            for (const dz of dozerVisuals) {
+                dz.ox += (dz.targetOx - dz.ox) * Math.min(1, dt * 12);
+                dz.oz += (dz.targetOz - dz.oz) * Math.min(1, dt * 12);
+                const force = (1 - dz.scale) * 140;
+                dz.velScale = (dz.velScale + force * dt) * Math.pow(0.08, dt);
+                dz.scale = Math.max(0.05, dz.scale + dz.velScale * dt);
+            }
+
+            // Update shockwave rings
+            for (let i = shockwaves.length - 1; i >= 0; i--) {
+                const sw = shockwaves[i];
+                sw.life -= dt;
+                const progress = 1 - Math.max(0, sw.life / sw.maxLife);
+                sw.radius = sw.maxRadius * (1 - Math.pow(1 - progress, 3));
+                if (sw.life <= 0) shockwaves.splice(i, 1);
+            }
 
             // Advance distance
             distance += PLAYER_SPEED_Z * dt;
@@ -586,7 +1069,7 @@
             progressText.textContent = progressPct + '%';
 
             if (distance >= LEVEL_DISTANCE) {
-                addCoins(squadCount * 50);
+                addCoins(Math.max(10, squadCount * 8));
                 endGame(true);
                 return;
             }
@@ -600,8 +1083,28 @@
             // Smooth player movement
             playerX += (targetX - playerX) * Math.min(1, dt * 14);
 
-            // Auto-shooting from squad
-            const fireRate = Math.max(0.055, 0.19 - Math.min(squadCount, 30) * 0.004);
+            // Rugged dust trail behind the bulldozer fleet
+            if (Math.random() < 0.75) {
+                const spreadX = (Math.random() - 0.5) * Math.min(140, squadCount * 18);
+                particles.push({
+                    x: playerX + spreadX,
+                    y: 8 + Math.random() * 12,
+                    z: distance - 25 - Math.random() * 35,
+                    vx: (Math.random() - 0.5) * 60,
+                    vy: 25 + Math.random() * 45,
+                    vz: -80 - Math.random() * 60,
+                    life: 0.45 + Math.random() * 0.35,
+                    maxLife: 0.8,
+                    color: Math.random() < 0.5 ? '#d6b47c' : '#a8a29e',
+                    size: 10 + Math.random() * 14
+                });
+            }
+
+            // Auto-shooting heavy rock/dirt blasts from the bulldozer fleet
+            const vehPower = VEHICLE_POWER[selectedVehicle] || VEHICLE_POWER.dozer;
+            const rateMult = (1 + (upgrades.rate - 1) * 0.15) * vehPower.rate;
+            const dmgMult = (1 + (upgrades.dmg - 1) * 0.25) * vehPower.dmg;
+            const fireRate = Math.max(0.04, (0.19 - Math.min(squadCount, 30) * 0.004) / rateMult);
             shootTimer += dt;
             if (shootTimer >= fireRate) {
                 shootTimer = 0;
@@ -613,7 +1116,7 @@
                         y: 44,
                         z: distance + 40,
                         speed: 1950,
-                        dmg: Math.max(2, Math.ceil(squadCount * 0.75))
+                        dmg: Math.max(2, Math.ceil(squadCount * 0.75 * dmgMult))
                     });
                 }
                 playSound('shoot');
@@ -623,33 +1126,47 @@
             for (let i = bullets.length - 1; i >= 0; i--) {
                 const b = bullets[i];
                 b.z += b.speed * dt;
-                if (b.z > distance + VIEW_DIST) {
+                if (b.z - distance > VIEW_DIST) {
                     bullets.splice(i, 1);
                     continue;
                 }
 
-                // Check collision with tire stacks & enemies
+                // Check collision with tire stacks, hurdles & villain bosses
                 let hit = false;
                 for (let j = obstacles.length - 1; j >= 0; j--) {
                     const o = obstacles[j];
-                    if (o.type !== 'tires' && o.type !== 'enemy') continue;
+                    if (o.type !== 'tires' && o.type !== 'hurdle' && o.type !== 'boss') continue;
                     const dz = o.z - b.z;
-                    if (Math.abs(dz) < 75 && Math.abs(o.x - b.x) < o.width * 0.55) {
+                    if (Math.abs(dz) < 85 && Math.abs(o.x - b.x) < o.width * 0.55) {
                         o.hp -= b.dmg;
                         o.flash = 0.09;
-                        o.shake = 6;
+                        o.shake = o.type === 'boss' ? 8 : 6;
                         hit = true;
                         playSound('hit');
 
                         if (o.hp <= 0) {
-                            const reward = o.type === 'tires' ? Math.max(25, Math.floor(o.maxHp * 0.8)) : 20;
+                            const reward = o.type === 'boss'
+                                ? (o.isFinal ? 120 : 60)
+                                : (o.type === 'tires' ? Math.max(5, Math.floor(o.maxHp * 0.18)) : Math.max(4, Math.floor(o.maxHp * 0.14)));
                             addCoins(reward);
-                            spawnBurst(o.x, 45, o.z, o.type === 'tires' ? '#f59e0b' : '#ef4444', o.type === 'tires' ? 16 : 8);
+                            const burstColor = o.type === 'boss'
+                                ? '#ef4444'
+                                : (o.type === 'tires' ? '#f59e0b' : (o.kind === 'barrel' ? '#ef4444' : (o.kind === 'barrier' ? '#cbd5e1' : '#d97706')));
+                            spawnBurst(o.x, 60, o.z, burstColor, o.type === 'boss' ? 32 : (o.type === 'tires' ? 16 : 12));
+                            if (o.type === 'boss') {
+                                screenShake = 14;
+                                hitStopTimer = 0.09;
+                                shockwaves.push({
+                                    x: o.x, y: 25, z: o.z,
+                                    radius: 25, maxRadius: 420,
+                                    color: '#facc15', life: 0.6, maxLife: 0.6
+                                });
+                            }
                             floatingTexts.push({
-                                x: o.x, y: 110, z: o.z,
-                                text: `+${reward}`,
+                                x: o.x, y: 120, z: o.z,
+                                text: o.type === 'boss' ? `KO! +${reward}` : `+${reward}`,
                                 color: '#fde047',
-                                life: 0.9
+                                life: 1.1
                             });
                             playSound('destroy');
                             obstacles.splice(j, 1);
@@ -668,6 +1185,7 @@
                     if (Math.abs(eb.x - playerX) < 65 && eb.z > distance - 30) {
                         squadCount = Math.max(0, squadCount - 1);
                         squadCountHud.textContent = squadCount;
+                        syncDozerFormation(false);
                         screenShake = 5;
                         spawnBurst(playerX, 40, distance, '#38bdf8', 5);
                         if (squadCount <= 0) { endGame(false); return; }
@@ -684,46 +1202,127 @@
 
                 const relZ = o.z - distance;
 
-                // Occasional enemy shooting
-                if (o.type === 'enemy' && relZ > 350 && relZ < 1700) {
+                // Villain Boss movement & attack when in range
+                if (o.type === 'boss' && relZ > 120 && relZ < 1500) {
+                    o.x += o.moveDir * o.moveSpeed * dt;
+                    const maxBossX = ROAD_HALF_WIDTH * 0.62;
+                    if (o.x > maxBossX) { o.x = maxBossX; o.moveDir = -1; }
+                    if (o.x < -maxBossX) { o.x = -maxBossX; o.moveDir = 1; }
+
                     o.shootCooldown -= dt;
                     if (o.shootCooldown <= 0) {
-                        o.shootCooldown = 2.4 + Math.random() * 2;
-                        enemyBullets.push({ x: o.x, y: 40, z: o.z, speed: 680 });
+                        o.shootCooldown = o.isFinal ? 0.85 : 1.35;
+                        const shots = o.isFinal ? [-42, 0, 42] : [0];
+                        for (const ox of shots) {
+                            enemyBullets.push({
+                                x: o.x + ox,
+                                y: 55,
+                                z: o.z - 40,
+                                speed: o.isFinal ? 680 : 560
+                            });
+                        }
                     }
                 }
 
-                // Player collision
-                if (relZ < 55 && relZ > -55 && !o.hit) {
-                    if (o.type === 'gate') {
-                        if (Math.abs(playerX - o.x) < o.width * 0.56) {
-                            o.hit = true;
-                            if (o.op === '+') squadCount += o.val;
-                            else if (o.op === 'x') squadCount = Math.min(80, squadCount * o.val);
-                            else if (o.op === '-') squadCount = Math.max(1, squadCount - o.val);
-                            squadCount = Math.min(80, squadCount);
-                            squadCountHud.textContent = squadCount;
-                            playSound(o.isGood ? 'gateGood' : 'gateBad');
-                            spawnBurst(playerX, 60, distance, o.isGood ? '#38bdf8' : '#f43f5e', 14);
+                // Player collision (checks lead vehicle AND all trailing vehicles in formation)
+                if (o.type === 'gate' && !o.hit && relZ < 55 && relZ > -55) {
+                    if (Math.abs(playerX - o.x) < o.width * 0.54) {
+                        o.hit = true;
+                        // Lock paired gate so player can only trigger one multiplier per row
+                        if (o.pairId) {
+                            for (const other of obstacles) {
+                                if (other.type === 'gate' && other.pairId === o.pairId) {
+                                    other.hit = true;
+                                }
+                            }
                         }
-                    } else if (o.type === 'tires') {
-                        if (Math.abs(playerX - o.x) < o.width * 0.55) {
+                        const oldCount = squadCount;
+                        if (o.op === '+') squadCount += o.val;
+                        else if (o.op === 'x') squadCount = Math.min(80, squadCount * o.val);
+                        else if (o.op === '-') {
+                            if (squadCount <= o.val) {
+                                squadCount = 0;
+                                squadCountHud.textContent = squadCount;
+                                syncDozerFormation(false);
+                                screenShake = 14;
+                                spawnBurst(playerX, 55, distance, '#f43f5e', 24);
+                                endGame(false);
+                                return;
+                            }
+                            squadCount -= o.val;
+                        }
+                        else if (o.op === '÷') squadCount = Math.max(1, Math.floor(squadCount / o.val));
+                        squadCount = Math.min(80, squadCount);
+                        squadCountHud.textContent = squadCount;
+                        syncDozerFormation(o.isGood);
+
+                        playSound(o.isGood ? 'gateGood' : 'gateBad');
+                        hitStopTimer = o.isGood ? 0.055 : 0.04;
+                        screenShake = o.isGood ? 7 : 10;
+
+                        shockwaves.push({
+                            x: playerX,
+                            y: 20,
+                            z: distance + 10,
+                            radius: 20,
+                            maxRadius: 280,
+                            color: o.isGood ? '#38bdf8' : '#f43f5e',
+                            life: 0.45,
+                            maxLife: 0.45
+                        });
+                        spawnBurst(playerX, 55, distance, o.isGood ? '#38bdf8' : '#f43f5e', 18);
+                        spawnBurst(playerX, 55, distance, o.isGood ? '#fde047' : '#fb923c', 12);
+
+                        const callout = (o.op === 'x' || o.op === '÷')
+                            ? `${o.label}! (${oldCount} → ${squadCount})`
+                            : `${o.label}!`;
+                        floatingTexts.push({
+                            x: playerX,
+                            y: 145,
+                            z: distance + 20,
+                            text: callout,
+                            color: o.isGood ? '#67e8f9' : '#fda4af',
+                            life: 1.15
+                        });
+                    }
+                } else if (o.type === 'tires' || o.type === 'hurdle' || o.type === 'boss') {
+                    const hitVeh = dozerVisuals.find(dz => {
+                        const vx = playerX + dz.ox;
+                        const vz = dz.oz;
+                        return Math.abs(relZ - vz) < 58 && Math.abs(vx - o.x) < o.width * 0.55 + 22;
+                    });
+                    if (hitVeh) {
+                        if (o.type === 'tires') {
                             const loss = Math.max(1, Math.ceil(o.hp / 22));
                             squadCount = Math.max(0, squadCount - loss);
                             squadCountHud.textContent = squadCount;
+                            syncDozerFormation(false);
                             screenShake = 10;
                             spawnBurst(o.x, 50, o.z, '#ef4444', 18);
                             playSound('destroy');
                             obstacles.splice(i, 1);
                             if (squadCount <= 0) { endGame(false); return; }
                             continue;
-                        }
-                    } else if (o.type === 'enemy') {
-                        if (Math.abs(playerX - o.x) < 62) {
-                            squadCount = Math.max(0, squadCount - 1);
+                        } else if (o.type === 'hurdle') {
+                            const loss = Math.max(1, Math.ceil(o.hp / 25));
+                            squadCount = Math.max(0, squadCount - loss);
                             squadCountHud.textContent = squadCount;
-                            screenShake = 6;
-                            spawnBurst(o.x, 40, o.z, '#ef4444', 10);
+                            syncDozerFormation(false);
+                            screenShake = 9;
+                            const burstColor = o.kind === 'barrel' ? '#f97316' : (o.kind === 'barrier' ? '#cbd5e1' : '#d97706');
+                            spawnBurst(o.x, 45, o.z, burstColor, 14);
+                            playSound('destroy');
+                            obstacles.splice(i, 1);
+                            if (squadCount <= 0) { endGame(false); return; }
+                            continue;
+                        } else if (o.type === 'boss') {
+                            const loss = Math.max(3, Math.ceil(o.hp / 35));
+                            squadCount = Math.max(0, squadCount - loss);
+                            squadCountHud.textContent = squadCount;
+                            syncDozerFormation(false);
+                            screenShake = 14;
+                            spawnBurst(o.x, 60, o.z, '#ef4444', 24);
+                            playSound('destroy');
                             obstacles.splice(i, 1);
                             if (squadCount <= 0) { endGame(false); return; }
                             continue;
@@ -858,94 +1457,186 @@
                 ctx.stroke();
             }
 
-            // Dashed Yellow Center Lines
-            const dashStep = 220;
-            const dashOffset = distance % dashStep;
-            for (let z = -dashOffset; z < VIEW_DIST; z += dashStep) {
-                const d1 = project(0, 0, z);
-                const d2 = project(0, 0, z + dashStep * 0.52);
-                ctx.strokeStyle = '#facc15';
-                ctx.lineWidth = Math.max(1.5, 16 * d1.scale);
+            // Dashed Yellow Center Line
+            const dashPeriod = 220;
+            const dashOffset = distance % dashPeriod;
+            ctx.strokeStyle = '#facc15';
+            for (let z = -dashOffset; z < VIEW_DIST; z += dashPeriod) {
+                const z1 = Math.max(-200, z);
+                const z2 = Math.min(VIEW_DIST, z + 110);
+                if (z2 <= z1) continue;
+                const p1 = project(0, 0, z1);
+                const p2 = project(0, 0, z2);
+                ctx.lineWidth = Math.max(2, 14 * p1.scale * 0.5);
                 ctx.beginPath();
-                ctx.moveTo(d1.x, d1.y);
-                ctx.lineTo(d2.x, d2.y);
+                ctx.moveTo(p1.x, p1.y);
+                ctx.lineTo(p2.x, p2.y);
                 ctx.stroke();
             }
 
-            // Subtle Asphalt Cracks
+            // Road Cracks
             ctx.strokeStyle = 'rgba(24, 24, 27, 0.55)';
             for (const c of roadCracks) {
                 const rz = c.z - distance;
                 if (rz < -150 || rz > VIEW_DIST) continue;
                 const p1 = project(c.x, 0, rz);
                 const p2 = project(c.x + c.w * c.dir, 0, rz + 40);
-                const p3 = project(c.x + c.w * c.dir * 1.4, 0, rz - 15);
                 ctx.lineWidth = Math.max(1, 3 * p1.scale);
                 ctx.beginPath();
                 ctx.moveTo(p1.x, p1.y);
                 ctx.lineTo(p2.x, p2.y);
-                ctx.lineTo(p3.x, p3.y);
                 ctx.stroke();
             }
         }
 
-        function drawProp(prop) {
-            const rz = prop.z - distance;
-            if (rz < -120 || rz > VIEW_DIST) return;
-            const p = project(prop.x, 0, rz);
-            const s = p.scale * prop.scale;
+        function drawProp(pr) {
+            const rz = pr.z - distance;
+            const p = project(pr.x, 0, rz);
+            const s = p.scale * pr.scale;
             if (s <= 0.01) return;
 
             ctx.save();
             ctx.translate(p.x, p.y);
             ctx.scale(s, s);
 
-            if (prop.type === 'rock') {
-                // Low-poly golden rock
+            if (pr.type === 'rock') {
+                ctx.fillStyle = '#d97706';
+                ctx.beginPath();
+                ctx.moveTo(-36, 0);
+                ctx.lineTo(-24, -34);
+                ctx.lineTo(6, -42);
+                ctx.lineTo(32, -22);
+                ctx.lineTo(38, 0);
+                ctx.closePath();
+                ctx.fill();
                 ctx.fillStyle = '#f59e0b';
                 ctx.beginPath();
-                ctx.moveTo(-45, 0);
-                ctx.lineTo(-30, -35);
-                ctx.lineTo(15, -42);
-                ctx.lineTo(48, -12);
-                ctx.lineTo(40, 0);
+                ctx.moveTo(-24, -34);
+                ctx.lineTo(6, -42);
+                ctx.lineTo(10, -14);
+                ctx.lineTo(-16, -6);
                 ctx.closePath();
                 ctx.fill();
-                ctx.fillStyle = '#fcd34d';
-                ctx.beginPath();
-                ctx.moveTo(-30, -35);
-                ctx.lineTo(15, -42);
-                ctx.lineTo(0, -10);
-                ctx.lineTo(-28, -5);
-                ctx.closePath();
-                ctx.fill();
-            } else if (prop.type === 'cactus') {
-                // Stylized green cactus
+            } else if (pr.type === 'cactus') {
                 ctx.fillStyle = '#16a34a';
-                ctx.fillRect(-10, -85, 20, 85);
-                ctx.beginPath();
-                ctx.arc(0, -85, 10, 0, Math.PI * 2);
-                ctx.fill();
-                // Arms
-                ctx.fillRect(-34, -55, 24, 14);
-                ctx.fillRect(-34, -80, 14, 30);
-                ctx.fillRect(10, -45, 24, 14);
-                ctx.fillRect(20, -70, 14, 30);
+                ctx.fillRect(-10, -78, 20, 78);
+                ctx.fillRect(-30, -54, 22, 12);
+                ctx.fillRect(-30, -74, 12, 26);
+                ctx.fillRect(8, -44, 22, 12);
+                ctx.fillRect(18, -66, 12, 28);
             } else {
-                // Dead brown tree
+                // Dead desert tree
                 ctx.strokeStyle = '#78350f';
+                ctx.lineWidth = 12;
                 ctx.lineCap = 'round';
-                ctx.lineWidth = 14;
                 ctx.beginPath();
                 ctx.moveTo(0, 0);
-                ctx.lineTo(4, -75);
-                ctx.lineTo(-25, -110);
-                ctx.moveTo(4, -65);
-                ctx.lineTo(36, -98);
-                ctx.moveTo(-10, -90);
-                ctx.lineTo(-38, -80);
+                ctx.lineTo(0, -68);
+                ctx.moveTo(0, -42);
+                ctx.lineTo(-26, -62);
+                ctx.moveTo(0, -34);
+                ctx.lineTo(28, -56);
                 ctx.stroke();
             }
+
+            ctx.restore();
+        }
+
+        function drawHurdle(o) {
+            const rz = o.z - distance;
+            const shakeX = o.shake > 0 ? (Math.random() - 0.5) * o.shake : 0;
+            const p = project(o.x + shakeX, 0, rz);
+            const s = p.scale;
+            if (s <= 0.01) return;
+
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.scale(s, s);
+
+            // Ground shadow
+            ctx.fillStyle = 'rgba(0,0,0,0.35)';
+            ctx.beginPath();
+            ctx.ellipse(0, 2, o.width * 0.56, 16, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            if (o.kind === 'barrier') {
+                // Concrete Jersey Barrier with Orange/White Hazard Stripes
+                ctx.fillStyle = o.flash > 0 ? '#fef08a' : '#94a3b8';
+                ctx.beginPath();
+                ctx.moveTo(-54, 0);
+                ctx.lineTo(-42, -52);
+                ctx.lineTo(42, -52);
+                ctx.lineTo(54, 0);
+                ctx.closePath();
+                ctx.fill();
+                ctx.strokeStyle = '#334155';
+                ctx.lineWidth = 4;
+                ctx.stroke();
+
+                // Hazard top bar
+                ctx.fillStyle = '#f97316';
+                ctx.fillRect(-46, -54, 92, 16);
+                ctx.fillStyle = '#ffffff';
+                for (let sx = -36; sx < 40; sx += 26) {
+                    ctx.beginPath();
+                    ctx.moveTo(sx, -54);
+                    ctx.lineTo(sx + 10, -54);
+                    ctx.lineTo(sx + 2, -38);
+                    ctx.lineTo(sx - 8, -38);
+                    ctx.closePath();
+                    ctx.fill();
+                }
+            } else if (o.kind === 'barrel') {
+                // Red & Yellow Oil Barrel Cluster
+                const drawOneBarrel = (bx, by) => {
+                    ctx.fillStyle = o.flash > 0 ? '#fef08a' : '#dc2626';
+                    ctx.fillRect(bx - 18, by - 58, 36, 58);
+                    ctx.fillStyle = '#facc15';
+                    ctx.fillRect(bx - 18, by - 36, 36, 12);
+                    ctx.fillStyle = '#991b1b';
+                    ctx.beginPath();
+                    ctx.ellipse(bx, by - 58, 18, 6, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.strokeStyle = '#450a0a';
+                    ctx.lineWidth = 2.5;
+                    ctx.stroke();
+                };
+                drawOneBarrel(-16, 0);
+                drawOneBarrel(16, 0);
+            } else {
+                // Craggy Canyon Boulder Pile
+                ctx.fillStyle = o.flash > 0 ? '#fef08a' : '#92400e';
+                ctx.beginPath();
+                ctx.moveTo(-46, 0);
+                ctx.lineTo(-34, -44);
+                ctx.lineTo(0, -60);
+                ctx.lineTo(38, -38);
+                ctx.lineTo(48, 0);
+                ctx.closePath();
+                ctx.fill();
+                ctx.fillStyle = o.flash > 0 ? '#fde047' : '#b45309';
+                ctx.beginPath();
+                ctx.moveTo(-34, -44);
+                ctx.lineTo(0, -60);
+                ctx.lineTo(14, -22);
+                ctx.lineTo(-22, -10);
+                ctx.closePath();
+                ctx.fill();
+                ctx.strokeStyle = '#451a03';
+                ctx.lineWidth = 3;
+                ctx.stroke();
+            }
+
+            // Bold Health Number
+            ctx.font = 'bold 38px Fredoka, Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.lineWidth = 7;
+            ctx.strokeStyle = '#09090b';
+            ctx.strokeText(Math.max(0, Math.ceil(o.hp)), 0, -28);
+            ctx.fillStyle = o.flash > 0 ? '#fef08a' : '#ffffff';
+            ctx.fillText(Math.max(0, Math.ceil(o.hp)), 0, -28);
+
             ctx.restore();
         }
 
@@ -1006,59 +1697,130 @@
             ctx.translate(p.x, p.y);
             ctx.scale(s, s);
 
-            const halfW = o.width * 0.48;
-            const h = 155;
+            const halfW = o.width * 0.49;
+            const h = 175;
+            const pulse = 0.92 + Math.sin(animTime * 7 + (o.isGood ? 0 : 1.5)) * 0.08;
+            const isMult = o.op === 'x';
+            const baseRgb = isMult ? '16, 185, 129' : (o.isGood ? '14, 165, 233' : '244, 63, 94');
+            const frameColor = isMult ? '#10b981' : (o.isGood ? '#38bdf8' : '#fb7185');
+            const strokeColor = isMult ? '#064e3b' : (o.isGood ? '#0c4a6e' : '#881337');
 
-            // Translucent Panel
-            ctx.fillStyle = o.isGood ? 'rgba(14, 165, 233, 0.55)' : 'rgba(244, 63, 94, 0.55)';
+            // Outer energy glow
+            ctx.save();
+            ctx.fillStyle = `rgba(${baseRgb}, ${0.18 * pulse})`;
             ctx.fillRect(-halfW, -h, halfW * 2, h);
 
-            // Side Pillars
-            ctx.fillStyle = o.isGood ? '#0284c7' : '#be123c';
-            ctx.fillRect(-halfW - 10, -h - 8, 18, h + 8);
-            ctx.fillRect(halfW - 8, -h - 8, 18, h + 8);
-            // Top Bar
-            ctx.fillRect(-halfW - 10, -h - 14, halfW * 2 + 20, 18);
+            // Gradient portal fill
+            const portalGrad = ctx.createLinearGradient(0, -h, 0, 0);
+            portalGrad.addColorStop(0, `rgba(${baseRgb}, ${0.65 * pulse})`);
+            portalGrad.addColorStop(1, `rgba(${baseRgb}, ${0.28 * pulse})`);
+            ctx.fillStyle = portalGrad;
+            ctx.fillRect(-halfW + 8, -h + 10, halfW * 2 - 16, h - 10);
 
-            // Label
+            // Glowing side pillars & top bar
+            ctx.fillStyle = frameColor;
+            ctx.strokeStyle = strokeColor;
+            ctx.lineWidth = 4;
+            ctx.fillRect(-halfW, -h, 16, h);
+            ctx.strokeRect(-halfW, -h, 16, h);
+            ctx.fillRect(halfW - 16, -h, 16, h);
+            ctx.strokeRect(halfW - 16, -h, 16, h);
+            ctx.fillRect(-halfW - 4, -h - 14, halfW * 2 + 8, 22);
+            ctx.strokeRect(-halfW - 4, -h - 14, halfW * 2 + 8, 22);
+
+            // Animated horizontal scanlines
+            ctx.fillStyle = 'rgba(255,255,255,0.18)';
+            const scanOffset = (animTime * 90) % 28;
+            for (let sy = -h + 14 + scanOffset; sy < -8; sy += 28) {
+                ctx.fillRect(-halfW + 16, sy, halfW * 2 - 32, 4);
+            }
+
+            // Bold Operator Label
             ctx.font = 'bold 68px Fredoka, Inter, sans-serif';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
-            ctx.lineWidth = 8;
-            ctx.strokeStyle = o.isGood ? '#0c4a6e' : '#881337';
+            ctx.lineWidth = 10;
+            ctx.strokeStyle = strokeColor;
             ctx.strokeText(o.label, 0, -h * 0.48);
             ctx.fillStyle = '#ffffff';
             ctx.fillText(o.label, 0, -h * 0.48);
+            ctx.restore();
 
             ctx.restore();
         }
 
-        function drawEnemy(o) {
+        function drawBoss(o) {
             const rz = o.z - distance;
-            const p = project(o.x, 0, rz);
-            const s = p.scale;
+            const shakeX = o.shake > 0 ? (Math.random() - 0.5) * o.shake : 0;
+            const p = project(o.x + shakeX, 0, rz);
+            const s = p.scale * (o.isFinal ? 1.25 : 1.0);
             if (s <= 0.01) return;
 
             ctx.save();
             ctx.translate(p.x, p.y);
             ctx.scale(s, s);
-            const bob = Math.sin(animTime * 12 + o.x) * 6;
+            const hover = Math.sin(animTime * 8) * 4;
 
-            // Shadow
-            ctx.fillStyle = 'rgba(0,0,0,0.3)';
+            // Ground shadow
+            ctx.fillStyle = 'rgba(0,0,0,0.45)';
             ctx.beginPath();
-            ctx.ellipse(0, 0, 18, 6, 0, 0, Math.PI * 2);
+            ctx.ellipse(0, 4, 92, 24, 0, 0, Math.PI * 2);
             ctx.fill();
 
-            // Red Stickman Enemy
-            ctx.fillStyle = o.flash > 0 ? '#fef08a' : '#dc2626';
-            ctx.fillRect(-10, -52 + bob, 20, 32); // Body
-            ctx.beginPath();
-            ctx.arc(0, -64 + bob, 13, 0, Math.PI * 2); // Head
-            ctx.fill();
-            // Legs
-            ctx.fillRect(-9, -20 + bob, 6, 20);
-            ctx.fillRect(3, -20 + bob, 6, 20);
+            // Heavy Dark-Iron Treads
+            ctx.fillStyle = '#0f172a';
+            ctx.fillRect(-76, -34, 28, 38);
+            ctx.fillRect(48, -34, 28, 38);
+
+            // Armored Hull
+            ctx.fillStyle = o.flash > 0 ? '#fef08a' : (o.isFinal ? '#4c1d95' : '#1e293b');
+            ctx.fillRect(-58, -92 + hover, 116, 68);
+            ctx.strokeStyle = o.isFinal ? '#f43f5e' : '#ef4444';
+            ctx.lineWidth = 4;
+            ctx.strokeRect(-58, -92 + hover, 116, 68);
+
+            // Spiked Front Dozer Blade
+            ctx.fillStyle = '#64748b';
+            ctx.fillRect(-84, -44 + hover * 0.6, 168, 18);
+            ctx.fillStyle = '#cbd5e1';
+            for (let sx = -72; sx <= 72; sx += 24) {
+                ctx.beginPath();
+                ctx.moveTo(sx - 6, -44 + hover * 0.6);
+                ctx.lineTo(sx, -60 + hover * 0.6);
+                ctx.lineTo(sx + 6, -44 + hover * 0.6);
+                ctx.closePath();
+                ctx.fill();
+            }
+
+            // Glowing Menacing Eyes / Visor
+            ctx.fillStyle = '#ef4444';
+            ctx.shadowColor = '#ef4444';
+            ctx.shadowBlur = 14;
+            ctx.fillRect(-38, -76 + hover, 28, 14);
+            ctx.fillRect(10, -76 + hover, 28, 14);
+            ctx.shadowBlur = 0;
+
+            // Boss Name & HP Bar
+            const hpRatio = Math.max(0, o.hp / o.maxHp);
+            ctx.fillStyle = 'rgba(15,23,42,0.88)';
+            ctx.fillRect(-74, -128 + hover, 148, 22);
+            ctx.fillStyle = o.isFinal ? '#f43f5e' : '#ef4444';
+            ctx.fillRect(-70, -124 + hover, 140 * hpRatio, 14);
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(-74, -128 + hover, 148, 22);
+
+            ctx.font = 'bold 20px Fredoka, Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.lineWidth = 4;
+            ctx.strokeStyle = '#09090b';
+            ctx.strokeText(o.name, 0, -140 + hover);
+            ctx.fillStyle = '#fde047';
+            ctx.fillText(o.name, 0, -140 + hover);
+
+            ctx.font = 'bold 16px Fredoka, Inter, sans-serif';
+            ctx.fillStyle = '#ffffff';
+            ctx.fillText(Math.max(0, Math.ceil(o.hp)), 0, -112 + hover);
 
             ctx.restore();
         }
@@ -1099,112 +1861,347 @@
             const pCenter = project(playerX, 0, 0);
             const s = pCenter.scale;
 
-            // Golden Glowing Aura Ring beneath the squad
+            // Golden Glowing Aura Ring beneath the convoy
             ctx.save();
             ctx.translate(pCenter.x, pCenter.y);
-            const auraGrad = ctx.createRadialGradient(0, 0, 10 * s, 0, 0, 125 * s);
+            const auraGrad = ctx.createRadialGradient(0, 0, 10 * s, 0, 0, 145 * s);
             auraGrad.addColorStop(0, 'rgba(253, 224, 71, 0.55)');
             auraGrad.addColorStop(0.65, 'rgba(250, 204, 21, 0.25)');
             auraGrad.addColorStop(1, 'rgba(250, 204, 21, 0)');
             ctx.fillStyle = auraGrad;
             ctx.beginPath();
-            ctx.ellipse(0, 0, 125 * s, 44 * s, 0, 0, Math.PI * 2);
+            ctx.ellipse(0, 0, 145 * s, 52 * s, 0, 0, Math.PI * 2);
             ctx.fill();
 
             ctx.strokeStyle = 'rgba(254, 240, 138, 0.9)';
             ctx.lineWidth = 4 * s;
             ctx.beginPath();
-            ctx.ellipse(0, 0, 88 * s, 28 * s, 0, 0, Math.PI * 2);
+            ctx.ellipse(0, 0, 105 * s, 34 * s, 0, 0, Math.PI * 2);
             ctx.stroke();
             ctx.restore();
 
-            // Draw up to 24 visible blue low-poly soldiers in a tight cluster
-            const displayCount = Math.min(squadCount, 24);
-            const soldiers = [];
+            // Draw up to 18 visible heavy yellow bulldozers in a convoy formation
+            const displayCount = Math.min(squadCount, 18);
+            const dozers = [];
             for (let i = 0; i < displayCount; i++) {
-                const ring = Math.floor(Math.sqrt(i));
                 const angle = i * 2.39996; // Golden angle
-                const radius = Math.sqrt(i) * 18;
-                soldiers.push({
+                const radius = Math.sqrt(i) * 32;
+                dozers.push({
                     ox: Math.cos(angle) * radius,
-                    oz: Math.sin(angle) * radius * 0.45,
-                    phase: i * 1.1
+                    oz: Math.sin(angle) * radius * 0.52,
+                    phase: i * 1.3
                 });
             }
-            // Sort back-to-front
-            soldiers.sort((a, b) => b.oz - a.oz);
+            // Draw visible heavy yellow bulldozers with pop-in bounce scale
+            const sortedDozers = [...dozerVisuals].sort((a, b) => b.oz - a.oz);
 
-            for (const sol of soldiers) {
-                const sp = project(playerX + sol.ox, 0, sol.oz);
-                const ss = sp.scale;
-                const bob = Math.abs(Math.sin(animTime * 14 + sol.phase)) * 7;
+            for (const dz of sortedDozers) {
+                const sp = project(playerX + dz.ox, 0, dz.oz);
+                const ss = sp.scale * dz.scale;
+                const rumble = Math.sin(animTime * 28 + dz.targetOx) * 2.2;
 
                 ctx.save();
                 ctx.translate(sp.x, sp.y);
                 ctx.scale(ss, ss);
 
                 // Ground shadow
-                ctx.fillStyle = 'rgba(0,0,0,0.28)';
+                ctx.fillStyle = 'rgba(0,0,0,0.38)';
                 ctx.beginPath();
-                ctx.ellipse(0, 0, 16, 6, 0, 0, Math.PI * 2);
+                ctx.ellipse(0, 2, 34, 12, 0, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Legs
-                ctx.fillStyle = '#0284c7';
-                ctx.fillRect(-8, -22 - bob * 0.5, 6, 22);
-                ctx.fillRect(2, -22 + bob * 0.5, 6, 22);
+                if (selectedVehicle === 'truck') {
+                    // Realistic Heavy Dump Truck
+                    ctx.fillStyle = '#0f172a';
+                    ctx.fillRect(-31, -15, 11, 17);
+                    ctx.fillRect(20, -15, 11, 17);
+                    ctx.fillStyle = '#334155';
+                    ctx.fillRect(-29, -11, 7, 9);
+                    ctx.fillRect(22, -11, 7, 9);
+                    // Chassis & Bed
+                    ctx.fillStyle = '#c2410c';
+                    ctx.fillRect(-25, -48 + rumble, 50, 34);
+                    ctx.fillStyle = '#f97316';
+                    ctx.fillRect(-27, -52 + rumble, 54, 9);
+                    // Ribbed steel tailgate
+                    ctx.fillStyle = '#ea580c';
+                    ctx.fillRect(-22, -45 + rumble, 44, 24);
+                    ctx.fillStyle = '#9a3412';
+                    ctx.fillRect(-16, -45 + rumble, 4, 24);
+                    ctx.fillRect(-2, -45 + rumble, 4, 24);
+                    ctx.fillRect(12, -45 + rumble, 4, 24);
+                    // Gravel load peeking at top
+                    ctx.fillStyle = '#64748b';
+                    ctx.beginPath();
+                    ctx.ellipse(0, -52 + rumble, 18, 6, 0, Math.PI, Math.PI * 2);
+                    ctx.fill();
+                    // Taillights & bumper
+                    ctx.fillStyle = '#475569';
+                    ctx.fillRect(-26, -18 + rumble, 52, 5);
+                    ctx.fillStyle = '#ef4444';
+                    ctx.fillRect(-23, -17 + rumble, 7, 3);
+                    ctx.fillRect(16, -17 + rumble, 7, 3);
+                } else if (selectedVehicle === 'excavator') {
+                    // Realistic Hydraulic Excavator
+                    ctx.fillStyle = '#0f172a';
+                    ctx.fillRect(-32, -19 + rumble * 0.3, 13, 21);
+                    ctx.fillRect(19, -19 + rumble * 0.3, 13, 21);
+                    ctx.fillStyle = '#475569';
+                    ctx.fillRect(-31, -15 + rumble * 0.3, 11, 3);
+                    ctx.fillRect(20, -15 + rumble * 0.3, 11, 3);
+                    // Counterweight & House
+                    ctx.fillStyle = '#65a30d';
+                    ctx.fillRect(-22, -36 + rumble, 44, 22);
+                    ctx.fillStyle = '#1e293b';
+                    ctx.fillRect(-22, -24 + rumble, 44, 6);
+                    // Cab
+                    ctx.fillStyle = '#84cc16';
+                    ctx.fillRect(-16, -54 + rumble, 30, 18);
+                    ctx.fillStyle = '#38bdf8';
+                    ctx.fillRect(-12, -50 + rumble, 22, 11);
+                    ctx.fillStyle = 'rgba(255,255,255,0.4)';
+                    ctx.fillRect(-10, -49 + rumble, 6, 9);
+                    // Hydraulic Boom Arm & Bucket
+                    ctx.strokeStyle = '#a3e635';
+                    ctx.lineWidth = 8;
+                    ctx.lineCap = 'round';
+                    ctx.beginPath();
+                    ctx.moveTo(12, -38 + rumble);
+                    ctx.lineTo(30, -68 + rumble);
+                    ctx.lineTo(14, -80 + rumble);
+                    ctx.stroke();
+                    ctx.strokeStyle = '#cbd5e1';
+                    ctx.lineWidth = 2.5;
+                    ctx.beginPath();
+                    ctx.moveTo(16, -34 + rumble);
+                    ctx.lineTo(26, -54 + rumble);
+                    ctx.stroke();
+                    ctx.fillStyle = '#334155';
+                    ctx.fillRect(4, -85 + rumble, 16, 11);
+                } else if (selectedVehicle === 'crane') {
+                    // Realistic Mobile Crane
+                    ctx.fillStyle = '#0f172a';
+                    ctx.fillRect(-30, -17, 12, 19);
+                    ctx.fillRect(18, -17, 12, 19);
+                    ctx.fillStyle = '#1d4ed8';
+                    ctx.fillRect(-24, -36 + rumble, 48, 22);
+                    ctx.fillStyle = '#facc15';
+                    ctx.fillRect(-26, -38 + rumble, 52, 5);
+                    ctx.fillStyle = '#eab308';
+                    ctx.fillRect(-16, -54 + rumble, 32, 16);
+                    ctx.fillStyle = '#7dd3fc';
+                    ctx.fillRect(-12, -50 + rumble, 24, 9);
+                    // Lattice Crane Boom & Hook
+                    ctx.strokeStyle = '#facc15';
+                    ctx.lineWidth = 6;
+                    ctx.beginPath();
+                    ctx.moveTo(0, -46 + rumble);
+                    ctx.lineTo(0, -90 + rumble);
+                    ctx.lineTo(22, -90 + rumble);
+                    ctx.stroke();
+                    ctx.strokeStyle = '#e2e8f0';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.moveTo(20, -90 + rumble);
+                    ctx.lineTo(20, -70 + rumble);
+                    ctx.stroke();
+                    ctx.fillStyle = '#1e293b';
+                    ctx.fillRect(17, -70 + rumble, 6, 6);
+                    ctx.fillStyle = '#ef4444';
+                    ctx.fillRect(-20, -22 + rumble, 6, 4);
+                    ctx.fillRect(14, -22 + rumble, 6, 4);
+                } else if (selectedVehicle === 'loader') {
+                    // Realistic Wheel Loader
+                    ctx.fillStyle = '#0f172a';
+                    ctx.fillRect(-31, -18, 13, 20);
+                    ctx.fillRect(18, -18, 13, 20);
+                    ctx.fillStyle = '#f59e0b';
+                    ctx.fillRect(-22, -38 + rumble, 44, 24);
+                    ctx.fillStyle = '#d97706';
+                    ctx.fillRect(-16, -54 + rumble, 32, 16);
+                    ctx.fillStyle = '#38bdf8';
+                    ctx.fillRect(-12, -50 + rumble, 24, 9);
+                    // Wide Front Loader Bucket
+                    ctx.fillStyle = '#475569';
+                    ctx.fillRect(-34, -22 + rumble, 68, 10);
+                    ctx.fillStyle = '#94a3b8';
+                    ctx.fillRect(-32, -25 + rumble, 64, 4);
+                    ctx.fillStyle = '#ef4444';
+                    ctx.fillRect(-19, -24 + rumble, 6, 4);
+                    ctx.fillRect(13, -24 + rumble, 6, 4);
+                } else if (selectedVehicle === 'roller') {
+                    // Realistic Road Roller
+                    ctx.fillStyle = '#334155';
+                    ctx.fillRect(-30, -20, 60, 22);
+                    ctx.fillStyle = '#64748b';
+                    ctx.fillRect(-28, -18, 56, 6);
+                    ctx.fillStyle = '#facc15';
+                    ctx.fillRect(-20, -40 + rumble, 40, 22);
+                    ctx.fillStyle = '#0f172a';
+                    ctx.fillRect(-14, -56 + rumble, 28, 16);
+                    ctx.fillStyle = '#38bdf8';
+                    ctx.fillRect(-11, -52 + rumble, 22, 9);
+                    ctx.fillStyle = '#ef4444';
+                    ctx.fillRect(-17, -26 + rumble, 5, 4);
+                    ctx.fillRect(12, -26 + rumble, 5, 4);
+                } else if (selectedVehicle === 'mixer') {
+                    // Realistic Concrete Mixer Truck
+                    ctx.fillStyle = '#0f172a';
+                    ctx.fillRect(-30, -15, 11, 17);
+                    ctx.fillRect(19, -15, 11, 17);
+                    ctx.fillStyle = '#475569';
+                    ctx.fillRect(-24, -26 + rumble, 48, 12);
+                    // Rotating Concrete Drum
+                    ctx.fillStyle = '#f8fafc';
+                    ctx.beginPath();
+                    ctx.ellipse(0, -42 + rumble, 24, 16, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.strokeStyle = '#ef4444';
+                    ctx.lineWidth = 4;
+                    ctx.beginPath();
+                    ctx.moveTo(-16, -42 + rumble);
+                    ctx.lineTo(16, -42 + rumble);
+                    ctx.stroke();
+                    ctx.fillStyle = '#ef4444';
+                    ctx.fillRect(-21, -20 + rumble, 6, 4);
+                    ctx.fillRect(15, -20 + rumble, 6, 4);
+                } else {
+                    // Default Bulldozer
+                    // Left & Right Heavy Tracks/Treads
+                    ctx.fillStyle = '#1e293b';
+                    ctx.fillRect(-30, -18 + rumble * 0.3, 12, 20);
+                    ctx.fillRect(18, -18 + rumble * 0.3, 12, 20);
+                    // Tread lines
+                    ctx.fillStyle = '#475569';
+                    const treadOffset = (animTime * 40) % 6;
+                    for (let ty = -16 + treadOffset; ty < 0; ty += 6) {
+                        ctx.fillRect(-29, ty, 10, 2);
+                        ctx.fillRect(19, ty, 10, 2);
+                    }
 
-                // Torso (grey/blue)
-                ctx.fillStyle = '#cbd5e1';
-                ctx.fillRect(-11, -50 - bob, 22, 30);
+                    // Main Yellow Chassis
+                    ctx.fillStyle = '#eab308';
+                    ctx.fillRect(-22, -32 + rumble, 44, 20);
+                    ctx.fillStyle = '#facc15';
+                    ctx.fillRect(-20, -34 + rumble, 40, 8);
 
-                // Blue Helmet
-                ctx.fillStyle = '#0ea5e9';
+                    // Angled Steel Front Blade (visible in rear 3/4 view peeking ahead)
+                    ctx.fillStyle = '#64748b';
+                    ctx.fillRect(-32, -26 + rumble * 0.8, 64, 7);
+                    ctx.fillStyle = '#94a3b8';
+                    ctx.fillRect(-30, -28 + rumble * 0.8, 60, 3);
+
+                    // Rear Cab & Roof
+                    ctx.fillStyle = '#facc15';
+                    ctx.fillRect(-16, -54 + rumble, 32, 22);
+                    ctx.fillStyle = '#ca8a04';
+                    ctx.fillRect(-18, -56 + rumble, 36, 4);
+
+                    // Tinted Cab Window
+                    ctx.fillStyle = '#0ea5e9';
+                    ctx.fillRect(-12, -50 + rumble, 24, 12);
+                    ctx.fillStyle = 'rgba(255,255,255,0.45)';
+                    ctx.fillRect(-10, -49 + rumble, 7, 10);
+
+                    // Exhaust Stack & Tiny Smoke Puff
+                    ctx.fillStyle = '#334155';
+                    ctx.fillRect(11, -66 + rumble, 5, 16);
+                    ctx.fillStyle = 'rgba(226,232,240,0.45)';
+                    const puffY = -72 - ((animTime * 35 + dz.phase * 10) % 14);
+                    ctx.beginPath();
+                    ctx.arc(13.5, puffY, 4 + ((animTime * 10) % 3), 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // Taillights
+                    ctx.fillStyle = '#ef4444';
+                    ctx.fillRect(-19, -24 + rumble, 5, 4);
+                    ctx.fillRect(14, -24 + rumble, 5, 4);
+                }
+
+                ctx.restore();
+            }
+
+            // Visible floating count badge above the fleet
+            const badgePos = project(playerX, 98, 0);
+            ctx.save();
+            ctx.translate(badgePos.x, badgePos.y);
+            ctx.scale(badgePos.scale, badgePos.scale);
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+            ctx.strokeStyle = '#facc15';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.roundRect(-28, -22, 56, 38, 12);
+            ctx.fill();
+            ctx.stroke();
+            ctx.font = 'bold 26px Fredoka, Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = '#fef08a';
+            ctx.fillText(squadCount, 0, -2);
+            ctx.restore();
+        }
+
+        function drawShockwaves() {
+            for (const sw of shockwaves) {
+                const rz = sw.z - distance;
+                if (rz < -100 || rz > VIEW_DIST) continue;
+                const p = project(sw.x, sw.y, rz);
+                const alpha = Math.max(0, sw.life / sw.maxLife);
+                ctx.save();
+                ctx.globalAlpha = alpha;
+                ctx.strokeStyle = sw.color;
+                ctx.lineWidth = Math.max(3, 14 * alpha * p.scale);
                 ctx.beginPath();
-                ctx.arc(0, -64 - bob, 14, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.fillStyle = '#38bdf8';
-                ctx.beginPath();
-                ctx.arc(-4, -68 - bob, 5, 0, Math.PI * 2);
-                ctx.fill();
-
-                // Gun pointing forward
-                ctx.fillStyle = '#334155';
-                ctx.fillRect(8, -42 - bob, 6, 22);
-
+                ctx.ellipse(p.x, p.y, sw.radius * p.scale, sw.radius * 0.38 * p.scale, 0, 0, Math.PI * 2);
+                ctx.stroke();
                 ctx.restore();
             }
         }
 
         function drawBullets() {
-            // Player rapid yellow/white bullet streaks
+            // Player bulldozer rock/dirt blast projectiles
             for (const b of bullets) {
                 const rz = b.z - distance;
-                if (rz < 0 || rz > VIEW_DIST) continue;
-                const p1 = project(b.x, b.y, rz);
-                const p2 = project(b.x, b.y, rz + 75);
-                ctx.strokeStyle = '#fef08a';
-                ctx.lineWidth = Math.max(2, 9 * p1.scale);
+                if (rz < -40 || rz > VIEW_DIST) continue;
+                const p = project(b.x, b.y, rz);
+                const tail = project(b.x, b.y, Math.max(0, rz - 70));
+                const r = Math.max(2.5, 9 * p.scale);
+
+                ctx.save();
+                ctx.strokeStyle = 'rgba(253, 224, 71, 0.8)';
+                ctx.lineWidth = Math.max(2, 7 * p.scale);
                 ctx.lineCap = 'round';
                 ctx.beginPath();
-                ctx.moveTo(p1.x, p1.y);
-                ctx.lineTo(p2.x, p2.y);
+                ctx.moveTo(tail.x, tail.y);
+                ctx.lineTo(p.x, p.y);
                 ctx.stroke();
 
-                ctx.strokeStyle = '#ffffff';
-                ctx.lineWidth = Math.max(1, 4 * p1.scale);
+                ctx.fillStyle = '#fef08a';
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = '#d97706';
+                ctx.lineWidth = Math.max(1, 2 * p.scale);
                 ctx.stroke();
+                ctx.restore();
             }
 
-            // Enemy bullets
+            // Enemy projectiles
             for (const eb of enemyBullets) {
                 const rz = eb.z - distance;
-                if (rz < 0 || rz > VIEW_DIST) continue;
+                if (rz < -40 || rz > VIEW_DIST) continue;
                 const p = project(eb.x, eb.y, rz);
-                ctx.fillStyle = '#f43f5e';
+                const r = Math.max(3, 10 * p.scale);
+
+                ctx.save();
+                ctx.fillStyle = '#ef4444';
                 ctx.beginPath();
-                ctx.arc(p.x, p.y, Math.max(3, 10 * p.scale), 0, Math.PI * 2);
+                ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
                 ctx.fill();
+                ctx.strokeStyle = '#fef2f2';
+                ctx.lineWidth = Math.max(1, 2 * p.scale);
+                ctx.stroke();
+                ctx.restore();
             }
         }
 
@@ -1263,11 +2260,13 @@
                 if (item.kind === 'prop') drawProp(item.obj);
                 else if (item.obj.type === 'tires') drawTireStack(item.obj);
                 else if (item.obj.type === 'gate') drawGate(item.obj);
-                else if (item.obj.type === 'enemy') drawEnemy(item.obj);
+                else if (item.obj.type === 'hurdle') drawHurdle(item.obj);
+                else if (item.obj.type === 'boss') drawBoss(item.obj);
                 else if (item.obj.type === 'finish') drawFinishLine(item.obj);
             }
 
             drawBullets();
+            drawShockwaves();
             drawPlayerSquad();
             drawParticles();
             drawFloatingTexts();
